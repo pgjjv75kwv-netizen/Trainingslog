@@ -121,7 +121,8 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
   #root .val.beat { color: var(--hot); }
   #root .unit { flex: 0 0 auto; align-self: center; font-size: 12px; font-weight: 700; color: var(--dim);
     margin-left: -20px; padding-right: 8px; pointer-events: none; }
-  #root .clr { width: 30px; flex: 0 0 auto; color: rgba(255,255,255,.22); font-size: 22px; }
+  #root .clr.take { color: var(--hot); font-weight: 700; border: 1px solid var(--line2); border-radius: 12px; }
+  #root .clr { width: 44px; height: 44px; padding: 0; flex: 0 0 auto; color: rgba(255,255,255,.22); font-size: 22px; }
   #root .addset { margin-top: 10px; width: 100%; padding: 11px; border: 1px dashed var(--line2);
     border-radius: 14px; font-size: 13px; font-weight: 700; color: var(--mute); }
 
@@ -132,11 +133,13 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
     display: flex; flex-direction: column; gap: 14px; }
   #root .olabel { font-size: 10.5px; font-weight: 600; color: var(--dim); text-transform: uppercase;
     letter-spacing: .12em; margin: 6px 0 8px; }
+  #root .reserve { margin-top: 12px; }
+  #root .reserve .num button { flex: 1; }
   #root .ohint { font-size: 11.5px; color: var(--dim); margin: 6px 0 0; }
   #root .fld { display: flex; align-items: center; gap: 12px; }
   #root .fld label { font-size: 12.5px; color: var(--mute); width: 96px; flex: 0 0 auto; }
   #root input[type=number], #root input[type=text], #root input[type=date] {
-    border: 1px solid var(--line2); border-radius: 12px; padding: 9px 12px; font-size: 15px;
+    border: 1px solid var(--line2); border-radius: 12px; padding: 9px 12px; font-size: 16px;
     background: #191919; color: var(--text); color-scheme: dark; }
   #root input[type=number] { width: 88px; }
   #root input[type=text] { width: 100%; }
@@ -159,7 +162,7 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
   #root .energie .num { flex-wrap: nowrap; gap: 5px; }
   #root .energie .num button { min-width: 40px; }
   #root textarea { width: 100%; border: 1px solid var(--line); border-radius: 20px;
-    padding: 14px 16px; font-size: 15px; resize: none; background: var(--card); color: var(--text); }
+    padding: 14px 16px; font-size: 16px; resize: none; background: var(--card); color: var(--text); }
 
   #root .savebar { position: fixed; bottom: 0; left: 0; right: 0; padding: 12px 16px calc(16px + env(safe-area-inset-bottom));
     background: linear-gradient(to top, #0A0A0A 72%, rgba(10,11,13,0)); z-index: 30; }
@@ -178,9 +181,9 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
   #root .timer .bar { flex: 1; height: 6px; border-radius: 3px; background: rgba(255,255,255,.07); overflow: hidden; }
   #root .timer .bar i { display: block; height: 100%; background: var(--grad); border-radius: 3px; }
 
-  #root .toast { position: fixed; bottom: 170px; left: 0; right: 0; display: flex; justify-content: center;
+  #toast { position: fixed; bottom: 170px; left: 0; right: 0; display: flex; justify-content: center;
     pointer-events: none; z-index: 40; }
-  #root .toast span { background: var(--text); color: var(--bg); font-size: 13px; font-weight: 700; padding: 10px 18px;
+  #toast span { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; background: #F2F2F2; color: #0A0A0A; font-size: 13px; font-weight: 700; padding: 10px 18px;
     border-radius: 999px; max-width: 90%; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
   #root .err { margin: 12px 16px 0; background: rgba(224,85,85,.1); border: 1px solid rgba(224,85,85,.35); color: #F08A8A;
     font-size: 12.5px; padding: 10px 12px; border-radius: 14px; }
@@ -205,6 +208,7 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
 </head>
 <body>
 <div id="root"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 <script>
 
 (function () {
@@ -241,12 +245,12 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
     pullup:     { geraet: ZUG, griff: true, band: true, pause: 150 },
     pullup_neg: { geraet: ZUG, griff: true, band: true, pause: 150 },
     chinup:     { geraet: ZUG, griff: true, band: true, pause: 150 },
-    row:        { geraet: ["Stange", "Ringe", "Tisch"], griff: true, erh: true, pause: 90 },
+    row:        { geraet: ["Stange", "Ringe", "Tisch"], griff: true, erh: true, tiefe: true, pause: 90 },
     pushup:     { geraet: ["Boden", "Bars", "Ringe"], erh: true, pause: 90 },
     hollow:     { pause: 60 },
     support:    { geraet: ["Bars", "Ringe"], pause: 60 },
     handstand:  { pause: 90 },
-    dips:       { geraet: ["Bars", "Ringe", "Bank"], band: true, pause: 150 },
+    dips:       { geraet: ["Bars", "Ringe", "Stuhl", "Bank"], band: true, pause: 150 },
     pike:       { geraet: ["Boden", "Box"], erh: true, pause: 120 },
     bss:        { pause: 90 },
     knieheben:  { geraet: ["Stange", "Ringe", "Bars"], pause: 90 },
@@ -260,6 +264,7 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
   /* Clemens pausiert fast immer 3 Minuten (03.10.2026) -- deshalb ist das
      der Standard fuer jede Uebung. Abweichungen je Uebung in den Optionen. */
   var STANDARD_PAUSE = 180;
+  var SKIP_GRUENDE = ["Zeit", "Beschwerden", "Gerät fehlt", "anderer Grund"];
   var ORTE = ["Ellbogen li. innen", "Ellbogen li. außen", "Ellbogen re.", "Unterarm", "Handgelenk",
               "Schulter", "Nacken", "Rücken", "Oberschenkel", "Knie", "anderes"];
   var PARTS = ["Kopf", "Nacken", "Handgelenk", "Ellenbogen", "Schulter", "Rücken", "Oberschenkel", "Knie", "Hand/Haut"];
@@ -373,8 +378,8 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  function todayISO() {
-    var d = new Date();
+  function todayISO() { return isoVon(new Date()); }
+  function isoVon(d) {
     return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   }
   function fmt(iso, long) {
@@ -382,13 +387,19 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
     return p[2] + "." + p[1] + (long ? "." + p[0].slice(2) : "");
   }
   function setsStr(sets, unit) {
-    return sets.filter(function (s) { return s !== null && s !== undefined; }).join("/") + (unit === "sec" ? "s" : "");
+    var f = filledSets(sets);
+    return f.length ? f.join("/") + (unit === "sec" ? "s" : "") : "ausgelassen";
   }
   function sum(sets) {
     return sets.reduce(function (a, v) { return a + (v || 0); }, 0);
   }
+  /* Gemachte Saetze. 0 zaehlt nicht: Bis 12/2026 war 0 der einzige Weg, einen
+     Satz als ausgelassen einzutragen ("letztes Mal 0/0/0"). */
   function filledSets(sets) {
-    return sets.filter(function (s) { return s !== null && s !== undefined; });
+    return sets.filter(function (s) { return s > 0; });
+  }
+  function vorwert(eintrag, i) {
+    return eintrag && eintrag.sets[i] > 0 ? eintrag.sets[i] : null;
   }
   function mmss(s) {
     s = Math.max(0, Math.round(s));
@@ -413,23 +424,31 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
   /* Ausfuehrung als lesbarer Text, landet im Export in der Spalte "variante" */
   function beschreibung(e) {
     return [e.ausf, e.geraet, e.griff ? e.griff + "griff" : "",
-            e.erh ? "Erhöhung Stufe " + e.erh : "", e.band ? "mit Band" : "",
+            e.tiefe ? "Tiefe " + e.tiefe + "/3" : "", e.erh ? "Erhöhung Stufe " + e.erh : "", e.band ? "mit Band" : "",
             e.variant].filter(Boolean).join(" · ");
   }
   /* Schluessel fuer "dieselbe Variante": nur Eintraege mit gleichem Schluessel
      werden fuer letztes Mal und Bestwert verglichen. */
+  /* Rudertiefe und Stuhl standen bis 12/2026 im Freitext ("Tiefe 3/3",
+     "An Stühlen"). Hier mitlesen, sonst reisst der Vergleich ab. */
+  function tiefeVon(e) {
+    if (e.tiefe) return e.tiefe;
+    var m = /tiefe\s*([123])\s*\/\s*3/i.exec(e.variant || "");
+    return m ? +m[1] : /unterste stange/i.test(e.variant || "") ? 3 : 0;
+  }
+  function geraetVon(e) { return /st(u|ü)hl/i.test(e.variant || "") ? "Stuhl" : e.geraet || ""; }
   function variantKey(e) {
     if (!e.v2) return "alt|" + (e.variant || "");
-    return [e.ausf || "", e.geraet || "", e.griff || "", e.erh || 0, e.band ? 1 : 0, e.kg ? "kg" : ""].join("|");
+    return [e.ausf || "", geraetVon(e), e.griff || "", e.erh || 0, e.band ? 1 : 0, e.kg ? "kg" : "", tiefeVon(e)].join("|");
   }
 
   /* ------------------------ State ------------------------ */
   var S = {
-    data: null, loading: true, err: null, saving: false, toast: null,
+    data: null, loading: true, err: null, saving: false,
     planId: "a", dayIdx: 0, view: "log", persistProven: false, date: null,
     entries: {}, energy: null, note: "", issues: [], issueNote: "", bw: "",
     openOpts: {}, openHist: {}, editId: null, dirty: false,
-    confirmSwitch: null, confirmSave: false, timer: null
+    confirmSwitch: null, confirmSave: false, timer: null, skipWahl: null, startTag: null
   };
 
   function plan() { return PLANS[S.planId]; }
@@ -454,18 +473,21 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
   function histByEx(ausserId) {
     var map = {};
     if (!S.data) return map;
-    var cutoff = S.date || todayISO();
+    var cutoff = formTag();
     sortedSessions().filter(function (s) { return s.date <= cutoff && s.id !== ausserId; })
       .forEach(function (s) {
         s.exercises.forEach(function (e) {
           if (!filledSets(e.sets).length) return;
           // knieheben (alte Plaene, 4-Tage-Plan) und beinheben teilen den Verlauf
           var ids = e.id === "knieheben" ? ["knieheben", "beinheben"]
-                  : e.id === "beinheben" ? ["beinheben", "knieheben"] : [e.id];
+                  : e.id === "beinheben" ? ["beinheben", "knieheben"]
+                  // Chin-up im Obergriff ist ein Klimmzug; der Griff im Schluessel trennt beide
+                  : e.id === "pullup" ? ["pullup", "chinup"]
+                  : e.id === "chinup" ? ["chinup", "pullup"] : [e.id];
           var eintrag = {
             date: s.date, dayId: s.dayId, sets: e.sets, kg: e.kg, key: variantKey(e), text: beschreibung(e) || e.variant || "",
             schmerz: e.schmerz || null, ort: e.ort || "", ausf: e.ausf, geraet: e.geraet, griff: e.griff,
-            erh: e.erh, band: e.band, v2: e.v2
+            erh: e.erh, band: e.band, v2: e.v2, variant: e.variant, tiefe: e.tiefe, ss: e.ss
           };
           ids.forEach(function (hid) { (map[hid] = map[hid] || []).push(eintrag); });
         });
@@ -482,17 +504,37 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
     return {
       v2: true, sets: new Array(ex.sets).fill(null), kg: null, variant: "",
       ausf: l ? l.ausf || "" : (ex.variants[0] || ""),
-      geraet: l ? l.geraet || "" : (m.geraet ? m.geraet[0] : ""),
+      geraet: l ? geraetVon(l) : (m.geraet ? m.geraet[0] : ""),
       griff: l ? l.griff || "" : defaultGriff(ex),
       erh: l ? l.erh || 0 : 0, band: l ? !!l.band : false,
-      rir: null, pause: STANDARD_PAUSE, schmerz: null, ort: ""
+      rir: null, pause: STANDARD_PAUSE, schmerz: null, ort: "", skip: "",
+      tiefe: l ? tiefeVon(l) : 0, ss: l && l.ss ? l.ss : planPartner(ex)
     };
+  }
+
+  /* Supersatz: ss = id der Partneruebung oder "ohne", immer beidseitig */
+  function planPartner(ex) {
+    var p = ex.supersatz && day().ex.filter(function (x) { return x.name === ex.supersatz; })[0];
+    return p ? p.id : "ohne";
+  }
+  function setzeSS(o, id, p) {
+    Object.keys(o).forEach(function (k) { if (o[k].ss === id || (p !== "ohne" && o[k].ss === p)) o[k].ss = "ohne"; });
+    o[id].ss = p;
+    if (p !== "ohne") o[p].ss = id;
+  }
+  function ordneSS(o) {
+    Object.keys(o).forEach(function (k) {
+      var p = o[k].ss;
+      if (!p || p === "ohne") return;
+      if (!o[p]) o[k].ss = "ohne"; else if (o[p].ss !== k) setzeSS(o, k, p);
+    });
+    return o;
   }
 
   function blankForm() {
     var o = {}, hist = histByEx();
     day().ex.forEach(function (ex) { o[ex.id] = blankEntry(ex, hist[ex.id]); });
-    return o;
+    return ordneSS(o);
   }
 
   /* Gespeicherte Einheit ins Formular laden (Nachtrag bzw. Bearbeiten) */
@@ -505,9 +547,9 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
       if (g) {
         var sets = g.sets.slice();
         while (sets.length < ex.sets) sets.push(null);
-        e.sets = sets; e.kg = g.kg == null ? null : g.kg;
+        e.sets = sets; e.kg = g.kg == null ? null : g.kg; e.skip = g.skip || "";
         if (g.v2) {
-          ["ausf", "geraet", "griff", "erh", "band", "rir", "pause", "schmerz", "ort", "variant"].forEach(function (k) {
+          ["ausf", "geraet", "griff", "erh", "band", "rir", "pause", "schmerz", "ort", "variant", "tiefe", "ss"].forEach(function (k) {
             if (g[k] !== undefined) e[k] = g[k];
           });
         } else {
@@ -519,7 +561,7 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
       }
       o[ex.id] = e;
     });
-    S.entries = o; S.energy = s.energy == null ? null : s.energy; S.note = s.note || "";
+    S.entries = ordneSS(o); S.energy = s.energy == null ? null : s.energy; S.note = s.note || "";
     S.issues = s.issues ? s.issues.parts.slice() : []; S.issueNote = s.issues ? s.issues.note || "" : "";
     S.editId = s.id; S.date = s.date; S.dirty = false;
   }
@@ -532,10 +574,24 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
   /* Gibt es fuer Datum + Tag schon eine Einheit, wird sie geladen statt eine
      zweite anzulegen. So entstehen keine doppelten Einheiten mehr (08.09.2026). */
   function loadExistingOrBlank() {
-    var d = S.date || todayISO(), dayId = day().id;
+    S.startTag = null;
+    var d = formTag(), dayId = day().id;
     var s = sortedSessions().filter(function (x) { return x.date === d && x.dayId === dayId; })[0];
     S.openOpts = {}; S.openHist = {}; S.confirmSave = false;
     if (s) fillFromSession(s); else resetForm();
+  }
+
+  /* Bearbeitete Einheit im Original und ihre Uebungen, die es im heutigen Plan
+     nicht mehr gibt. Ohne sie loeschte jedes Speichern einer Einheit von vor dem
+     Planwechsel (03.10.2026) z. B. Hollow Hold und Knieheben. */
+  function gespeicherteEinheit() {
+    return S.editId ? S.data.sessions.filter(function (x) { return x.id === S.editId; })[0] || null : null;
+  }
+  function planfremd() {
+    var o = gespeicherteEinheit();
+    return o ? o.exercises.filter(function (e) {
+      return !day().ex.some(function (x) { return x.id === e.id; });
+    }) : [];
   }
 
   function formFilled() {
@@ -578,7 +634,7 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
     try {
       window.localStorage.setItem(DRAFT_KEY, JSON.stringify({
         planId: S.planId, dayIdx: S.dayIdx, date: S.date, entries: S.entries, energy: S.energy,
-        note: S.note, issues: S.issues, issueNote: S.issueNote, editId: S.editId, at: Date.now()
+        note: S.note, issues: S.issues, issueNote: S.issueNote, editId: S.editId, startTag: S.startTag, at: Date.now()
       }));
     } catch (e) { /* Entwurf ist Komfort, kein Muss */ }
   }
@@ -592,7 +648,10 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
       return d;
     } catch (e) { return null; }
   }
-  function markDirty() { S.dirty = true; S.confirmSave = false; saveDraft(); }
+  /* Tag der ersten Eingabe. Wer erst am naechsten Tag speichert, bekam sonst
+     ohne Hinweis das neue Datum. */
+  function formTag() { return S.date || S.startTag || todayISO(); }
+  function markDirty() { if (!S.startTag) S.startTag = todayISO(); S.dirty = true; S.confirmSave = false; saveDraft(); }
 
   async function load() {
     try {
@@ -613,12 +672,13 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
     var dr = readDraft();
     if (dr) {
       S.planId = dr.planId; S.dayIdx = dr.dayIdx; S.date = dr.date || null;
+      S.startTag = dr.startTag || (dr.at ? isoVon(new Date(dr.at)) : null);
       S.entries = blankForm();
       Object.keys(dr.entries).forEach(function (k) { if (S.entries[k]) S.entries[k] = dr.entries[k]; });
       S.energy = dr.energy; S.note = dr.note || ""; S.issues = dr.issues || []; S.issueNote = dr.issueNote || "";
       S.editId = dr.editId || null; S.dirty = true;
       render();
-      flash("Entwurf wiederhergestellt");
+      flash("Entwurf " + (formTag() === todayISO() ? "" : "vom " + fmt(formTag()) + ". ") + "wiederhergestellt");
       return;
     }
     var zuletzt = sortedSessions()[0];
@@ -678,6 +738,7 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
         // eigene "Text"-Datei im Zielordner (03.10.2026).
         await navigator.share({ files: [file] });
         try { window.localStorage.setItem(EXPORT_KEY, todayISO()); } catch (e) { /* egal */ }
+        if (S.view === "fertig") S.view = "log";
         flash("Gesendet");
         return;
       }
@@ -716,10 +777,11 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
 
   var toastTimer = null;
   function flash(msg) {
-    S.toast = msg;
     render();
+    var el = document.getElementById("toast");
+    el.innerHTML = "<span>" + esc(msg) + "</span>";
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { S.toast = null; render(); }, 2600);
+    toastTimer = setTimeout(function () { el.innerHTML = ""; }, 3500);
   }
 
   async function saveSession() {
@@ -728,32 +790,41 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
     var fehlt = d.ex.filter(function (ex) {
       var e = S.entries[ex.id];
       return !ex.warmup && filledSets(e.sets).length && (e.rir === null || e.rir === undefined) && e.rpeAlt == null;
-    }).map(function (ex) { return ex.name.split(" (")[0]; });
-    if (fehlt.length && !S.confirmSave) {
+    });
+    var fehltId = fehlt.length ? fehlt[0].id : "";
+    fehlt = fehlt.map(function (ex) { return ex.name.split(" (")[0]; });
+    var ohneFrische = S.energy === null && !S.editId;
+    if ((fehlt.length || ohneFrische) && !S.confirmSave) {
       S.confirmSave = true;
-      flash("Reserve fehlt: " + fehlt.join(", ") + " — nochmal tippen speichert trotzdem");
+      flash((ohneFrische ? "Frische fehlt" + (fehlt.length ? ", " : "") : "") +
+        (fehlt.length ? "Reserve fehlt: " + fehlt.join(", ") : "") + " — nochmal tippen speichert trotzdem");
+      var ziel = ohneFrische ? document.querySelector(".energie")
+        : document.querySelector('[data-act="rir"][data-ex="' + fehltId + '"]');
+      if (ziel) ziel.scrollIntoView({ block: "center" });
       return;
     }
     var id = S.editId || Date.now();
+    var orig = gespeicherteEinheit();
     var session = {
-      id: id, v: 2, date: S.date || todayISO(), planId: S.planId, dayId: d.id, dayName: d.name,
+      id: id, v: 2, date: formTag(), planId: S.planId, dayId: d.id, dayName: orig ? orig.dayName : d.name,
       energy: S.energy, note: S.note.trim(),
       issues: S.issues.length ? { parts: S.issues.slice(), note: S.issueNote.trim() } : null,
       exercises: d.ex.map(function (ex) {
         var e = S.entries[ex.id];
-        var sets = e.sets.slice();
+        var sets = e.sets.map(function (v) { return v > 0 ? v : null; });
         while (sets.length > ex.sets && sets[sets.length - 1] === null) sets.pop();
         var out = { id: ex.id, name: ex.name, unit: ex.unit, warmup: ex.warmup, sets: sets, kg: e.kg,
                     variant: e.variant || "" };
+        if (e.skip) out.skip = e.skip;
         if (e.v2) {
           out.v2 = true;
-          ["ausf", "geraet", "griff", "erh", "band", "rir", "pause", "schmerz", "ort"].forEach(function (k) { out[k] = e[k]; });
+          ["ausf", "geraet", "griff", "erh", "band", "rir", "pause", "schmerz", "ort", "tiefe", "ss"].forEach(function (k) { out[k] = e[k]; });
           out.rpe = rpeAusReserve(ex.unit, e.rir);
         } else {
           out.rpe = e.rpeAlt == null ? null : e.rpeAlt;
         }
         return out;
-      }).filter(function (e) { return filledSets(e.sets).length > 0; })
+      }).filter(function (e) { return e.skip || filledSets(e.sets).length > 0; }).concat(planfremd())
     };
     var next = { sessions: S.data.sessions.filter(function (x) { return x.id !== id; }).concat([session]),
                  weights: S.data.weights };
@@ -763,6 +834,8 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
       S.timer = null; S.date = null;
       S.dayIdx = rotationIdx();
       loadExistingOrBlank();
+      bildschirmAn(false);
+      if (!warEdit) { S.view = "fertig"; S.fertigId = id; window.scrollTo(0, 0); }
       flash(S.storageOk === true ? (warEdit ? "Einheit aktualisiert" : "Einheit gespeichert")
                                  : "Einheit erfasst — siehe Hinweis oben");
     } else { render(); }
@@ -787,26 +860,31 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
      der Mac liest nach Spaltennamen, alte Exporte bleiben lesbar. */
   var CSV_HEAD = ["datum", "tag", "uebung", "satz", "wert", "einheit", "zusatz_kg", "variante", "rpe",
     "energie", "beschwerden", "notiz", "einheit_id", "reserve", "reserve_art", "geraet", "griff",
-    "ausfuehrung", "erhoehung", "band", "pause_s", "schmerz", "schmerz_ort"];
+    "ausfuehrung", "erhoehung", "band", "pause_s", "schmerz", "schmerz_ort", "supersatz", "tiefe"];
   function q(s) { return '"' + String(s == null ? "" : s).replace(/"/g, '""').replace(/\r?\n/g, " ") + '"'; }
   function csv() {
     var rows = [CSV_HEAD.join(",")];
     S.data.sessions.slice().sort(function (a, b) {
       return a.date === b.date ? (a.id || 0) - (b.id || 0) : (a.date < b.date ? -1 : 1);
     }).forEach(function (s) {
+      // Ausgelassene Uebungen haben keine Satzzeilen; der Coach liest sie in der Notiz
+      var aus = s.exercises.filter(function (e) { return e.skip; }).map(function (e) { return e.name + " (" + e.skip + ")"; });
+      var notiz = [s.note || "", aus.length ? "Ausgelassen: " + aus.join(", ") : ""].filter(Boolean).join(" · ");
       var sessIssue = s.issues ? (s.issues.parts.join("|") + " " + (s.issues.note || "")).trim() : "";
       s.exercises.forEach(function (e) {
         var schmerzTxt = e.schmerz ? ((e.ort || "Stelle offen") + " " + e.schmerz + "/10") : "";
         var beschwerden = [sessIssue, schmerzTxt].filter(Boolean).join("; ");
         var rpe = e.v2 ? rpeAusReserve(e.unit, e.rir) : e.rpe;
+        var ssEx = e.ss && s.exercises.filter(function (x) { return x.id === e.ss && !x.skip; })[0];
+        var variante = [e.v2 ? beschreibung(e) : (e.variant || ""), ssEx ? "Supersatz mit " + ssEx.name : ""].filter(Boolean).join(" · ");
         e.sets.forEach(function (val, i) {
-          if (val === null || val === undefined) return;
+          if (!(val > 0)) return;
           rows.push([s.date, s.dayId, (e.id === "bss" && e.ausf === "einfache Squats") ? "squat" : e.id, i + 1, val, e.unit, e.kg == null ? "" : e.kg,
-            q(e.v2 ? beschreibung(e) : (e.variant || "")), rpe == null ? "" : rpe,
-            s.energy == null ? "" : s.energy, q(beschwerden), q(s.note || ""),
+            q(variante), rpe == null ? "" : rpe,
+            s.energy == null ? "" : s.energy, q(beschwerden), q(notiz),
             s.id, e.rir == null ? "" : e.rir, e.v2 && e.rir != null ? (e.unit === "sec" ? "SIR" : "RIR") : "",
             q(e.geraet || ""), q(e.griff || ""), q(e.ausf || ""), e.erh || "", e.band ? 1 : "",
-            e.pause || "", e.schmerz || "", q(e.ort || "")].join(","));
+            e.pause || "", e.schmerz || "", q(e.ort || ""), ssEx ? e.ss : "", e.tiefe || ""].join(","));
         });
       });
     });
@@ -816,6 +894,17 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
       rows.push(r.join(","));
     });
     return rows.join("\n");
+  }
+
+  /* Bildschirm im Training anlassen, sonst bleibt der Pausenton aus */
+  var wachhalter = null;
+  async function bildschirmAn(an) {
+    try {
+      if (an && !wachhalter && navigator.wakeLock) {
+        wachhalter = await navigator.wakeLock.request("screen");
+        wachhalter.addEventListener("release", function () { wachhalter = null; });
+      } else if (!an && wachhalter) { await wachhalter.release(); }
+    } catch (e) { wachhalter = null; }
   }
 
   /* ------------------------ Pausentimer ------------------------ */
@@ -837,9 +926,24 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
     } catch (e) { /* stumm */ }
     if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
   }
+  function partner(e) {
+    return e.ss && e.ss !== "ohne" && S.entries[e.ss]
+      ? day().ex.filter(function (x) { return x.id === e.ss; })[0] || null : null;
+  }
   function startPause(exId) {
     var e = S.entries[exId];
     if (!e) return;
+    bildschirmAn(true);
+    // Supersatz: Pause erst, wenn die Runde fertig ist
+    var pEx = partner(e);
+    if (pEx && !S.entries[pEx.id].skip) {
+      var ich = filledSets(e.sets).length, er = filledSets(S.entries[pEx.id].sets).length;
+      if (er < ich && er < pEx.sets) {
+        S.timer = { hinweis: "Weiter mit " + pEx.name.split(" (")[0] };
+        updateTimer();
+        return;
+      }
+    }
     var ex = day().ex.filter(function (x) { return x.id === exId; })[0];
     var dauer = e.pause || STANDARD_PAUSE;
     S.timer = { end: Date.now() + dauer * 1000, total: dauer, name: ex.name.split(" (")[0], piept: false };
@@ -848,6 +952,9 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
   function timerHTML() {
     var t = S.timer;
     if (!t) return "";
+    if (t.hinweis) {
+      return '<div class="timer" id="timer"><span>⇄ ' + esc(t.hinweis) + '</span><button class="x" data-act="timer-stop">OK</button></div>';
+    }
     var rest = (t.end - Date.now()) / 1000;
     if (rest <= 0) {
       return '<div class="timer done" id="timer"><span>Pause vorbei · ' + esc(t.name) +
@@ -875,6 +982,20 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
   setInterval(function () { if (S.timer) updateTimer(); }, 500);
 
   /* ------------------------ Render ------------------------ */
+  /* Rechts im Satz: leeres Feld mit Vorwert -> uebernehmen, sonst loeschen.
+     39 % der Saetze sind gleich dem letzten Mal (12/2026). */
+  function satzKnopf(exId, i, wert, ghost, extra) {
+    var d = ' data-ex="' + exId + '" data-i="' + i + '" ';
+    if (wert === null && ghost !== null) {
+      return '<button class="clr take" data-act="take"' + d + 'aria-label="' + ghost + ' vom letzten Mal übernehmen">✓</button>';
+    }
+    return '<button class="clr" data-act="clr"' + d + 'aria-label="' +
+      (extra && wert === null ? "Satz entfernen" : "zurücksetzen") + '"' +
+      (wert === null && !extra ? ' style="visibility:hidden"' : '') + '>×</button>';
+  }
+  function titel(id, name, e) {
+    return id === "chinup" && e.griff === "Ober" ? "Klimmzug (statt Chin-up)" : name;
+  }
   function exerciseCard(ex, hist) {
     var e = S.entries[ex.id];
     var m = meta(ex);
@@ -902,6 +1023,12 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
       : "Ziel " + ex.sets + " × " + ex.min + "–" + ex.max +
         (ex.unit === "sec" ? "s" : ex.unit === "side" ? " pro Bein" : "") + (ex.rirZiel ? " · " + ex.rirZiel : "");
 
+    if (e.skip) {
+      return '<div class="card warm"><div class="simple"><span>' + esc(ex.name) +
+        '<span style="display:block;font-size:12px;font-weight:400;color:#94a3b8">ausgelassen · ' + esc(e.skip) + '</span></span>' +
+        '<button class="tag" data-act="skip" data-ex="' + ex.id + '" data-v="">Doch machen</button></div></div>';
+    }
+
     var countCls = isTotal ? (cur >= ex.total[0] ? "full" : cur > 0 ? "part" : "")
                            : (doneN >= ex.sets ? "full" : doneN > 0 ? "part" : "");
     var countTxt = isTotal ? cur + " s" : doneN + "/" + ex.sets;
@@ -909,13 +1036,13 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
     var h = '<div class="card' + (ex.warmup ? " warm" : "") + '"><div class="pad">';
     h += '<div class="exhead"><div style="min-width:0">';
     if (ex.warmup) h += '<span class="eyebrow">Aufwärmen · locker</span>';
-    h += '<h3 class="exname">' + esc(ex.name) + '</h3>';
+    h += '<h3 class="exname">' + esc(titel(ex.id, ex.name, e)) + '</h3>';
     var bes = e.v2 ? beschreibung(e) : (e.variant || "");
     if (bes && !ex.warmup) h += '<div class="exvar">' + esc(bes) + '</div>';
     h += '</div><span class="count ' + countCls + ' mono" id="cnt_' + ex.id + '">' + countTxt + '</span></div>';
 
     h += '<div class="marks"><span class="goal">' + esc(goal) + '</span>';
-    if (ex.supersatz) h += '<span class="goal">⇄ Supersatz mit ' + esc(ex.supersatz) + '</span>';
+    if (partner(e)) h += '<span class="goal">⇄ Supersatz mit ' + esc(partner(e).name) + '</span>';
     if (last) {
       h += '<button class="lastbtn" data-act="hist" data-ex="' + ex.id + '">letztes Mal <b class="mono">' +
         esc(setsStr(last.sets, ex.unit)) + '</b>' + (last.kg ? " +" + last.kg + "kg" : "") +
@@ -969,7 +1096,7 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
     h += '<div class="sets">';
     for (var i = 0; i < e.sets.length; i++) {
       var v = e.sets[i];
-      var ghost = ghostSrc && ghostSrc.sets[i] != null ? ghostSrc.sets[i] : null;
+      var ghost = vorwert(ghostSrc, i);
       var empty = v === null || v === undefined;
       var beat = !empty && ghost !== null && v > ghost;
       var extra = i >= ex.sets;
@@ -983,39 +1110,39 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
         'aria-label="Satz ' + (i + 1) + '">' +
         (ex.unit === "sec" ? '<span class="unit">s</span>' : "") +
         '<button data-act="inc" data-ex="' + ex.id + '" data-i="' + i + '" aria-label="mehr">+</button></div>' +
-        '<button class="clr" data-act="clr" data-ex="' + ex.id + '" data-i="' + i + '" aria-label="' +
-        (extra && empty ? "Satz entfernen" : "zurücksetzen") + '"' +
-        (empty && !extra ? ' style="visibility:hidden"' : '') + '>×</button>' +
-        '</div>';
+        satzKnopf(ex.id, i, empty ? null : v, ghost, extra) + '</div>';
     }
     h += '</div>';
-    h += '<button class="addset" data-act="addset" data-ex="' + ex.id + '">+ Satz</button>';
+    h += '<div style="display:flex;gap:8px"><button class="addset" data-act="addset" data-ex="' + ex.id + '">+ Satz</button>' +
+      (ex.warmup || doneN ? '' : '<button class="addset" data-act="skipwahl" data-ex="' + ex.id + '">Auslassen</button>') + '</div>';
+    if (!ex.warmup) {
+      h += '<div class="reserve"><div class="olabel">Reserve letzter Satz' +
+        (ex.rirZiel ? ' · Ziel ' + esc(ex.rirZiel) : ex.unit === "sec" ? ' · Sekunden' : ' · Wiederholungen') + '</div><div class="num">' +
+        (ex.unit === "sec" ? SIR_STUFEN : [0, 1, 2, 3, 4]).map(function (r) {
+          return '<button class="' + (e.rir === r ? "on" : "") + '" data-act="rir" data-ex="' + ex.id + '" data-r="' + r + '">' +
+            (ex.unit === "sec" ? (r >= 15 ? "mehr" : r + " s") : (r >= 4 ? "4+" : r)) + '</button>';
+        }).join("") + '</div>' +
+        (e.rir === 0 ? '<p class="ohint">0 = wirklich nichts mehr drin, nicht „fühlte sich hart an“.</p>' : '') + '</div>';
+    }
+    if (S.skipWahl === ex.id && !doneN) {
+      h += '<div class="tags" style="margin-top:10px">' + SKIP_GRUENDE.map(function (g) {
+        return '<button class="tag" data-act="skip" data-ex="' + ex.id + '" data-v="' + esc(g) + '">' + esc(g) + '</button>';
+      }).join("") + '</div>';
+    }
     h += '</div>';
 
     if (!ex.warmup) {
       var summary = [];
       if (e.kg) summary.push("+" + e.kg + " kg");
-      if (e.rir != null) summary.push(reserveText(ex.unit, e.rir));
-      else if (e.rpeAlt != null) summary.push("RPE " + e.rpeAlt);
+      if (e.rir == null && e.rpeAlt != null) summary.push("RPE " + e.rpeAlt);
       if (e.pause && e.pause !== STANDARD_PAUSE) summary.push("Pause " + mmss(e.pause));
       if (e.schmerz) summary.push("⚠ " + e.schmerz + "/10" + (e.ort ? " " + e.ort : ""));
       h += '<button class="opts' + (e.schmerz ? " pain" : "") + '" data-act="opts" data-ex="' + ex.id + '"><span>' +
-        (summary.length ? esc(summary.join("  ·  ")) : "Ausführung, Reserve, Pause, Schmerz") +
+        (summary.length ? esc(summary.join("  ·  ")) : "Ausführung, Supersatz, Pause, Schmerz") +
         '</span><span style="color:#94a3b8">' + (S.openOpts[ex.id] ? "▲" : "▼") + '</span></button>';
 
       if (S.openOpts[ex.id]) {
         h += '<div class="optbody">';
-        // Reserve
-        h += '<div><div class="olabel">' + (ex.unit === "sec" ? "Sekunden in Reserve" : "Wiederholungen in Reserve") +
-          ' · letzter Satz</div><div class="num">';
-        var stufen = ex.unit === "sec" ? SIR_STUFEN : [0, 1, 2, 3, 4];
-        stufen.forEach(function (r) {
-          var lab = ex.unit === "sec" ? (r >= 15 ? "mehr" : r + " s") : (r >= 4 ? "4+" : r);
-          h += '<button class="' + (e.rir === r ? "on" : "") + '" data-act="rir" data-ex="' + ex.id +
-            '" data-r="' + r + '">' + lab + '</button>';
-        });
-        h += '</div><p class="ohint">0 = wirklich nichts mehr drin, nicht „fühlte sich hart an“.' +
-          (e.rpeAlt != null ? ' Alt-Eintrag: RPE ' + e.rpeAlt + '.' : '') + '</p></div>';
         // Ausfuehrung
         if (ex.variants.length) {
           h += '<div><div class="olabel">Ausführung</div><div class="tags">';
@@ -1041,6 +1168,16 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
           });
           h += '</div></div>';
         }
+        if (m.tiefe) {
+          h += '<div><div class="olabel">Tiefe (3 = unterste Stange)</div><div class="tags">' + [1, 2, 3].map(function (n) {
+            return '<button class="tag' + (e.tiefe === n ? " on" : "") + '" data-act="tiefe" data-ex="' + ex.id + '" data-n="' + n + '">' + n + '/3</button>';
+          }).join("") + '</div></div>';
+        }
+        h += '<div><div class="olabel">Supersatz mit</div><div class="tags">' +
+          [{ id: "ohne", name: "ohne" }].concat(day().ex.filter(function (x) { return x.id !== ex.id && !x.warmup; })).map(function (x) {
+            return '<button class="tag' + ((e.ss || "ohne") === x.id ? " on" : "") + '" data-act="ss" data-ex="' + ex.id + '" data-v="' + x.id + '">' +
+              esc(x.name.split(" (")[0]) + '</button>';
+          }).join("") + '</div></div>';
         if (m.erh || m.band) {
           h += '<div><div class="olabel">Erleichterung / Erschwerung</div><div class="tags">';
           if (m.erh) {
@@ -1116,11 +1253,10 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
       var inp = document.getElementById("s_" + exId + "_" + i);
       if (!inp) continue;
       var val = e.sets[i];
-      var ghost = last && last.sets[i] != null ? last.sets[i] : null;
+      var ghost = vorwert(last, i);
       var beat = val !== null && ghost !== null && val > ghost;
       inp.className = "val mono" + (beat ? " beat" : "");
-      var x = inp.parentNode.parentNode.querySelector(".clr");
-      if (x) x.style.visibility = (val === null && i < ex.sets) ? "hidden" : "visible";
+      inp.parentNode.parentNode.lastElementChild.outerHTML = satzKnopf(exId, i, val, ghost, i >= ex.sets);
     }
 
     var btn = document.querySelector('[data-act="save"]');
@@ -1134,6 +1270,30 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
         btn.textContent = S.saving ? "Speichert…" : "Noch kein Satz erfasst";
       }
     }
+  }
+
+  /* Nach dem Speichern: was war besser als beim letzten Mal in gleicher Ausfuehrung */
+  function fertigHTML() {
+    var s = S.data.sessions.filter(function (x) { return x.id === S.fertigId; })[0];
+    if (!s) return "";
+    var hist = histByEx(s.id);
+    var h = '<div class="card"><div class="pad"><p style="font-size:18px;font-weight:700;margin:0">' + esc(s.dayName) +
+      ' gespeichert</p><p class="hint" style="margin:2px 0 10px">' + fmt(s.date, true) + '</p>';
+    s.exercises.forEach(function (e) {
+      var f = filledSets(e.sets), info = "";
+      if (f.length) {
+        var same = (hist[e.id] || []).filter(function (x) { return x.date <= s.date && x.key === variantKey(e); });
+        var best = same.reduce(function (m, x) { return Math.max(m, Math.max.apply(null, filledSets(x.sets))); }, 0);
+        var diff = same.length ? sum(e.sets) - sum(same[0].sets) : 0;
+        info = !same.length ? "neue Ausführung" : Math.max.apply(null, f) > best ? "neuer Bestwert" :
+          diff === 0 ? "wie letztes Mal" : (diff > 0 ? "+" : "−") + Math.abs(diff) + (e.unit === "sec" ? " s" : "") + " gesamt";
+      }
+      h += '<div class="sess" style="padding:7px 0;font-size:14px"><span class="n">' + esc(titel(e.id, e.name, e)) + '</span><span class="mono" style="text-align:right">' +
+        (f.length ? setsStr(e.sets, e.unit) : "ausgelassen") +
+        (info ? '<span style="display:block;font-size:12px;color:' + (info === "neuer Bestwert" ? "var(--lime)" : "var(--dim)") + '">' + info + '</span>' : "") + '</span></div>';
+    });
+    return h + '<button class="big" data-act="share">An Dateien senden</button>' +
+      '<button class="addset" data-act="fertig">Fertig</button></div></div>';
   }
 
   function render() {
@@ -1178,11 +1338,13 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
     h += '<main>';
 
     if (S.view === "log") {
-      var dsel = S.date || todayISO();
+      var dsel = formTag();
       var isToday = dsel === todayISO();
       if (S.editId) {
         h += '<div class="editbox"><b>Du bearbeitest die gespeicherte Einheit vom ' + fmt(dsel, true) +
-          '.</b> Speichern ersetzt sie — es entsteht keine zweite.</div>';
+          '.</b> Speichern ersetzt sie — es entsteht keine zweite.' +
+          (planfremd().length ? '<br>Bleibt unverändert erhalten: ' + esc(planfremd().map(function (e) {
+            return e.name + " " + setsStr(e.sets, e.unit); }).join(", ")) : '') + '</div>';
       }
       h += '<div class="card"><div class="simple"><span>Datum' +
         (isToday ? '' : '<span style="display:block;font-size:12px;color:#ff9a66">Nachtrag</span>') +
@@ -1216,6 +1378,8 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
       h += '</div></div>';
 
       h += '<textarea rows="2" placeholder="Notiz zur Einheit" data-fld="note">' + esc(S.note) + '</textarea>';
+    } else if (S.view === "fertig") {
+      h += fertigHTML();
     } else {
       var lastExp = null;
       try { lastExp = window.localStorage.getItem(EXPORT_KEY); } catch (e) { lastExp = null; }
@@ -1280,7 +1444,7 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
         '<p style="font-size:14px;font-weight:600;margin:14px 0 0">Sicherung einlesen</p>' +
         '<p style="font-size:12px;color:#64748b;margin:2px 0 6px">' +
         'Kopierten Text hier einfügen und übernehmen. Vorhandene Einheiten bleiben erhalten.</p>' +
-        '<textarea rows="3" id="bak-in" placeholder="Sicherung hier einfügen"></textarea>' +
+        '<textarea rows="3" id="bak-in" style="font-size:16px" placeholder="Sicherung hier einfügen"></textarea>' +
         '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">' +
         '<button class="tag on" data-act="imp-text">Text übernehmen</button>' +
         '<button class="tag" data-act="imp">Aus Datei</button></div>' +
@@ -1297,8 +1461,6 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
                                           : "Noch kein Satz erfasst") +
         '</button></div></div>';
     }
-
-    if (S.toast) h += '<div class="toast"><span>' + esc(S.toast) + '</span></div>';
 
     root.innerHTML = h;
   }
@@ -1321,6 +1483,7 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
     if (a !== "save") S.confirmSave = false;
 
     if (a === "plan") {
+      if (S.view === "fertig") S.view = "log";
       if (S.planId === t.dataset.p || !wechselErlaubt("plan" + t.dataset.p)) return;
       S.planId = t.dataset.p; S.dayIdx = rotationIdx(); S.date = null; clearDraft(); loadExistingOrBlank();
     }
@@ -1339,6 +1502,9 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
     else if (a === "geraet") { e.geraet = e.geraet === t.dataset.v ? "" : t.dataset.v; e.v2 = true; markDirty(); }
     else if (a === "griff") { e.griff = e.griff === t.dataset.v ? "" : t.dataset.v; e.v2 = true; markDirty(); }
     else if (a === "erh") { var en = +t.dataset.n; e.erh = e.erh === en ? 0 : en; e.v2 = true; markDirty(); }
+    else if (a === "tiefe") { var tn = +t.dataset.n; e.tiefe = e.tiefe === tn ? 0 : tn; e.v2 = true; markDirty(); }
+    else if (a === "ss") { setzeSS(S.entries, ex, t.dataset.v); e.v2 = true; markDirty(); }
+    else if (a === "fertig") { S.view = "log"; window.scrollTo(0, 0); }
     else if (a === "band") { e.band = !e.band; e.v2 = true; markDirty(); }
     else if (a === "rir") { var r = +t.dataset.r; e.rir = e.rir === r ? null : r; e.v2 = true; markDirty(); }
     else if (a === "pause") { e.pause = +t.dataset.p; markDirty(); }
@@ -1346,9 +1512,11 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
       if (!e.schmerz) e.ort = ""; e.v2 = true; markDirty(); }
     else if (a === "ort") { e.ort = e.ort === t.dataset.v ? "" : t.dataset.v; markDirty(); }
     else if (a === "addset") { e.sets.push(null); markDirty(); }
+    else if (a === "skipwahl") { S.skipWahl = S.skipWahl === ex ? null : ex; }
+    else if (a === "skip") { e.skip = t.dataset.v; e.sets = e.sets.map(function () { return null; }); S.skipWahl = null; markDirty(); }
     else if (a === "timer-stop") { S.timer = null; updateTimer(); return; }
     else if (a === "timer-plus") { if (S.timer) { S.timer.end += 30000; S.timer.total += 30; } updateTimer(); return; }
-    else if (a === "inc" || a === "dec" || a === "clr") {
+    else if (a === "inc" || a === "dec" || a === "clr" || a === "take") {
       var i = +t.dataset.i;
       var exDef = day().ex.filter(function (x) { return x.id === ex; })[0];
       var step = 1;
@@ -1360,10 +1528,10 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
         var hist2 = histByEx(S.editId)[ex] || [];
         var key2 = variantKey(e);
         var l2 = hist2.filter(function (x) { return x.key === key2; })[0] || hist2[0];
-        var ghost2 = l2 && l2.sets[i] != null ? l2.sets[i] : 0;
+        var ghost2 = vorwert(l2, i) || 0;
         var base = war == null ? ghost2 : war;
-        e.sets[i] = a === "inc" ? base + step : Math.max(0, base - step);
-        if (war == null && !exDef.warmup) startPause(ex);
+        e.sets[i] = a === "take" ? base : a === "inc" ? base + step : Math.max(0, base - step);
+        if (war == null && e.sets[i] > 0 && !exDef.warmup) startPause(ex);
       }
       markDirty();
       var fld = document.getElementById("s_" + ex + "_" + i);
@@ -1467,7 +1635,8 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
       syncCounters(eid);
     }
     else if (f === "date") {
-      S.date = t.value && t.value !== todayISO() ? t.value : null;
+      S.startTag = t.value || todayISO();
+      S.date = S.startTag !== todayISO() ? S.startTag : null;
       // Leeres Formular: vorhandene Einheit dieses Tages laden. Mit Eingaben:
       // nur das Datum aendern (verschiebt eine falsch datierte Einheit).
       if (!S.dirty || !formFilled()) loadExistingOrBlank(); else markDirty();
@@ -1480,17 +1649,24 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
   /* Pause startet, wenn ein Satz per Tastatur fertig eingetragen ist */
   document.addEventListener("change", function (ev) {
     var t = ev.target;
-    if (!t.dataset || t.dataset.fld !== "set" || t.value === "") return;
+    if (!t.dataset || t.dataset.fld !== "set" || !(Number(t.value) > 0)) return;
+    var war = Number(t.dataset.war) > 0;
+    t.dataset.war = t.value;
     var exDef = day().ex.filter(function (x) { return x.id === t.dataset.ex; })[0];
-    if (exDef && !exDef.warmup) startPause(t.dataset.ex);
+    if (exDef && !exDef.warmup && !war) startPause(t.dataset.ex);
+  });
+  document.addEventListener("focusin", function (ev) {
+    if (ev.target.dataset && ev.target.dataset.fld === "set") ev.target.dataset.war = ev.target.value;
   });
 
   /* Beim Zurueckkehren in die App den Timer sofort nachziehen */
   document.addEventListener("visibilitychange", function () {
     if (!document.hidden && S.timer) updateTimer();
+    if (!document.hidden && S.dirty && formFilled()) bildschirmAn(true);
   });
 
   load();
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
 })();
 
 </script>
