@@ -18,215 +18,280 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
   /* Deckt die iOS-Statuszeile ab, sonst scrollt der Inhalt unter der Uhrzeit durch */
   body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top);
     background: #0A0A0A; z-index: 25; }
-
-  #root, #root * { box-sizing: border-box; }
-  #root {
-    --bg: #0A0A0A; --card: #141414; --card2: #101010; --line: rgba(255,255,255,.08); --line2: rgba(255,255,255,.14);
-    --text: #F2F2F2; --mute: #B4B4B4; --dim: #8A8A8A;
-    /* wie im Dashboard: --hot = "glut" (schau hier hin), --lime = gut,
-       --amber = neutral/Hinweis, Rot = schwach */
-    --hot: #D97757; --hot2: #D97757; --lime: #3FBF6A; --amber: #E0B23C;
-    --grad: var(--hot);
-    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
-    color: var(--text); max-width: 460px; margin: 0 auto; min-height: 100vh;
-    padding-bottom: 160px; position: relative;
-  }
   #root .mono { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; font-variant-numeric: tabular-nums; }
-  #root button { font: inherit; cursor: pointer; border: none; background: none; color: inherit;
-    -webkit-tap-highlight-color: transparent; transition: transform .08s ease, background .15s ease; }
-  #root button:active { transform: scale(.96); }
   #root input, #root textarea { font: inherit; color: inherit; }
-  #root input:focus-visible, #root button:focus-visible, #root textarea:focus-visible {
-    outline: 2px solid var(--hot); outline-offset: 2px;
-  }
-
-  #root .hdr { padding: 12px 16px 14px; border-bottom: 1px solid var(--line); }
-  #root .hdr-top { display: flex; justify-content: space-between; align-items: center; }
-  #root .hdr-top h1 { margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -.02em; color: var(--text); }
-  #root .hdr-top > span { font-size: 13px; color: var(--mute); }
   #root .row { display: flex; gap: 6px; align-items: center; }
   #root .chip-d { font-size: 13px; font-weight: 600; padding: 7px 13px; border-radius: 999px;
-    background: #191919; color: #B4B4B4; border: 1px solid var(--line2); }
+    background: var(--flaeche2); color: var(--mute); border: 1px solid var(--linie); }
   #root .chip-d.on { background: var(--text); color: var(--bg); border-color: var(--text); }
   #root .stat { font-size: 10px; letter-spacing: 0; font-weight: 700; padding: 3px 8px; border-radius: 999px;
     margin-left: 8px; vertical-align: 4px; -webkit-text-fill-color: initial; }
   #root .stat.ok { background: rgba(63,191,106,.12); color: var(--lime); }
   #root .stat.warn { background: rgba(224,178,60,.12); color: var(--amber); }
   #root .stat.bad { background: rgba(224,85,85,.14); color: #F08A8A; }
-  #root .days { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; margin-top: 12px; overflow-x: auto; }
-  #root .day { font-size: 14px; font-weight: 700; padding: 11px 8px; border-radius: 14px; text-align: center;
-    border: 1px solid var(--line2); color: #B4B4B4; background: #141414; }
-  #root .day.on { background: var(--grad); border-color: transparent; color: #fff; }
-  #root .day .dran { display: block; font-size: 9px; font-weight: 800; letter-spacing: .12em;
-    text-transform: uppercase; color: var(--hot); margin-top: 2px; }
-  #root .day.on .dran { color: #fff; opacity: .9; }
-
-  #root main { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
-  #root .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden;
+  #root .card { background: var(--flaeche); border: 1px solid var(--linie); border-radius: 20px; overflow: hidden;
      }
-  #root .card.warm { border-style: dashed; border-color: var(--line2); background: transparent; }
   #root .pad { padding: 16px 16px 14px; }
-
-  #root .exhead { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
-  #root .eyebrow { font-size: 10px; text-transform: uppercase; letter-spacing: .12em;
-    font-weight: 800; color: var(--dim); display: block; margin-bottom: 4px; }
-  #root .exname { margin: 0; font-size: 18px; font-weight: 800; line-height: 1.2; letter-spacing: -.01em; }
-  #root .exvar { font-size: 12.5px; color: var(--mute); margin-top: 3px; }
-  #root .count { flex: 0 0 auto; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
-    background: #191919; color: var(--dim); border: 1px solid var(--line2); }
-  #root .count.part { color: var(--text); border-color: rgba(255,255,255,.22); }
-  #root .count.full { background: var(--lime); color: #0A0A0A; border-color: var(--lime);
-    }
-
-  #root [id^="card_"] { scroll-margin-top: calc(env(safe-area-inset-top) + 12px); }
-  #root .zeile { display: block; width: 100%; text-align: left; padding: 13px 16px; background: var(--card);
-    border: 1px solid var(--line); }
-  #root .zeile + .zeile { margin-top: -3px; }
-  #root .zeile .zt { display: block; font-size: 15px; font-weight: 700; }
-  #root .zeile .zs { display: block; font-size: 12.5px; color: var(--mute); margin-top: 3px; }
-  #root .zeile.fertig .zt { color: var(--mute); }
-  #root .zeile.fertig .zs { color: var(--lime); }
-  #root .zeile .hoch { color: var(--hot); }
-  #root .zeile .warnz { color: var(--amber); }
   #root details > summary { list-style: none; cursor: pointer; padding: 14px 16px; display: flex;
     justify-content: space-between; gap: 8px; font-size: 14px; font-weight: 600; }
   #root details > summary::-webkit-details-marker { display: none; }
   #root details > summary .mono { color: var(--mute); font-weight: 400; font-size: 12.5px; }
   #root .sess > .mono { white-space: nowrap; }
   #root select { width: 100%; font: inherit; font-size: 16px; padding: 11px 12px; border-radius: 12px;
-    border: 1px solid var(--line2); background: #191919; color: var(--text); }
+    border: 1px solid var(--linie); background: var(--flaeche2); color: var(--text); }
   #root .kurve { display: block; width: 100%; height: auto; margin-top: 12px; }
   #root .kurve text { fill: var(--mute); font-size: 11px; }
   #root .kinfo { font-size: 12.5px; color: var(--mute); margin: 6px 0 0; min-height: 34px; }
   #root .kinfo b { color: var(--text); }
-  #root .marks { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; align-items: center; }
-  #root .goal { font-size: 11.5px; font-weight: 600; background: #191919; color: var(--mute);
-    padding: 4px 9px; border-radius: 999px; }
-  #root .lastbtn { font-size: 11.5px; font-weight: 600; background: rgba(217,119,87,.1); color: #E6A58C;
-    border: 1px solid rgba(217,119,87,.3); padding: 4px 9px; border-radius: 999px; }
-  #root .lastbtn b { font-weight: 800; color: #fff; }
-  #root .lastbtn .d { color: #D97757; opacity: .8; }
-  #root .best { font-size: 11.5px; font-weight: 600; background: rgba(63,191,106,.08); color: #7FD99A;
-    border: 1px solid rgba(63,191,106,.28); padding: 4px 9px; border-radius: 999px; }
-  #root .best b { color: #fff; }
-  #root .nolast { font-size: 11.5px; color: var(--dim); }
-  #root .hint { font-size: 12px; color: var(--mute); margin: 10px 0 0; }
-  #root .warnbox { margin-top: 12px; font-size: 12.5px; color: var(--amber); background: rgba(224,178,60,.07);
-    border: 1px solid rgba(224,178,60,.3); border-radius: 14px; padding: 9px 11px; line-height: 1.45; }
   #root .editbox { font-size: 12.5px; color: #a9c7ff; background: rgba(80,140,255,.08);
     border: 1px solid rgba(80,140,255,.3); border-radius: 16px; padding: 12px 14px; line-height: 1.45; }
   #root .editbox b { color: #dbe7ff; }
 
-  #root .hist { margin-top: 10px; border: 1px solid var(--line); border-radius: 14px; background: var(--card2); }
+  #root .hist { margin-top: 10px; border: 1px solid var(--linie); border-radius: 14px; background: var(--bg); }
   #root .hist div { display: flex; justify-content: space-between; gap: 10px;
-    padding: 8px 12px; font-size: 12px; border-top: 1px solid var(--line); }
+    padding: 8px 12px; font-size: 12px; border-top: 1px solid var(--linie); }
   #root .hist div:first-child { border-top: none; }
   #root .hist .l { color: var(--mute); }
   #root .hist .r { color: var(--text); font-weight: 700; white-space: nowrap; }
-
-  #root .prog { margin-top: 12px; font-size: 12px; font-weight: 700; color: #fff;
-    background: var(--grad); border-radius: 12px; padding: 8px 11px; }
-
-  #root .sets { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
-  #root .setrow { display: flex; align-items: center; gap: 10px; }
-  #root .setno { width: 18px; flex: 0 0 auto; font-size: 12px; font-weight: 800; color: var(--dim); text-align: center; }
-  #root .setno.extra { color: var(--hot); }
-  #root .step { flex: 1; display: flex; border: 1px solid var(--line2); border-radius: 16px;
-    overflow: hidden; background: var(--card2); }
-  #root .step button { width: 58px; flex: 0 0 auto; font-size: 26px; font-weight: 300; color: var(--mute); padding: 10px 0; }
-  #root .step button:active { background: #1f1f1f; color: #fff; }
-  #root .val { flex: 1; min-width: 0; width: 100%; text-align: center; padding: 10px 0;
-    border: none; background: transparent; font-size: 28px; font-weight: 800; line-height: 1.1;
-    color: #fff; border-radius: 0; -moz-appearance: textfield; appearance: textfield; letter-spacing: -.02em; }
-  #root .val::-webkit-outer-spin-button,
-  #root .val::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-  #root .val::placeholder { color: #3a3a3a; opacity: 1; }
-  #root .val.beat { color: var(--hot); }
-  #root .unit { flex: 0 0 auto; align-self: center; font-size: 12px; font-weight: 700; color: var(--dim);
-    margin-left: -20px; padding-right: 8px; pointer-events: none; }
-  #root .clr.take { color: var(--hot); font-weight: 700; border: 1px solid var(--line2); border-radius: 12px; }
-  #root .clr { width: 44px; height: 44px; padding: 0; flex: 0 0 auto; color: rgba(255,255,255,.22); font-size: 22px; }
-  #root .addset { margin-top: 10px; width: 100%; padding: 11px; border: 1px dashed var(--line2);
+  #root .addset { margin-top: 10px; width: 100%; padding: 11px; border: 1px dashed var(--linie);
     border-radius: 14px; font-size: 13px; font-weight: 700; color: var(--mute); }
-
-  #root .opts { width: 100%; padding: 13px 16px; text-align: left; font-size: 12.5px; font-weight: 600; color: var(--mute);
-    border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 10px; }
-  #root .opts.pain { color: var(--amber); background: rgba(224,178,60,.05); }
-  #root .optbody { padding: 8px 16px 18px; border-top: 1px solid var(--line); background: var(--card2);
+  #root .optbody { padding: 8px 16px 18px; border-top: 1px solid var(--linie); background: var(--bg);
     display: flex; flex-direction: column; gap: 14px; }
   #root .olabel { font-size: 10.5px; font-weight: 600; color: var(--dim); text-transform: uppercase;
     letter-spacing: .12em; margin: 6px 0 8px; }
-  #root .reserve { margin-top: 12px; }
-  #root .reserve .num button { flex: 1; }
   #root .ohint { font-size: 11.5px; color: var(--dim); margin: 6px 0 0; }
   #root .fld { display: flex; align-items: center; gap: 12px; }
   #root .fld label { font-size: 12.5px; color: var(--mute); width: 96px; flex: 0 0 auto; }
   #root input[type=number], #root input[type=text], #root input[type=date] {
-    border: 1px solid var(--line2); border-radius: 12px; padding: 9px 12px; font-size: 16px;
-    background: #191919; color: var(--text); color-scheme: dark; }
+    border: 1px solid var(--linie); border-radius: 12px; padding: 9px 12px; font-size: 16px;
+    background: var(--flaeche2); color: var(--text); color-scheme: dark; }
   #root input[type=number] { width: 88px; }
   #root input[type=text] { width: 100%; }
   #root input::placeholder, #root textarea::placeholder { color: var(--dim); }
   #root .tags { display: flex; flex-wrap: wrap; gap: 7px; }
   #root .tag { font-size: 13px; font-weight: 600; padding: 8px 13px; border-radius: 999px;
-    border: 1px solid var(--line2); background: #191919; color: #B4B4B4; }
+    border: 1px solid var(--linie); background: var(--flaeche2); color: var(--mute); }
   #root .tag.on { background: var(--text); color: var(--bg); border-color: var(--text); }
   #root .tag.warn.on { background: var(--amber); color: #1a1400; border-color: var(--amber); }
   #root .tag[disabled] { opacity: .4; }
   #root .num { display: flex; gap: 6px; flex-wrap: wrap; }
   #root .num button { min-width: 44px; height: 42px; padding: 0 8px; border-radius: 12px;
-    border: 1px solid var(--line2); background: #191919; color: #B4B4B4; font-size: 15px; font-weight: 700; }
-  #root .num button.on { background: var(--grad); color: #fff; border-color: transparent; }
+    border: 1px solid var(--linie); background: var(--flaeche2); color: var(--mute); font-size: 15px; font-weight: 700; }
+  #root .num button.on { background: var(--hot); color: var(--auf-hot); border-color: transparent; }
   #root .num.pain button { min-width: 36px; height: 38px; font-size: 13px; }
   #root .num.pain button.on { background: var(--amber); color: #1a1400; }
 
   #root .simple { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; gap: 12px; }
   #root .simple > span { font-size: 15px; font-weight: 700; color: var(--text); }
-  #root .energie .num { flex-wrap: nowrap; gap: 5px; }
-  #root .energie .num button { min-width: 40px; }
-  #root textarea { width: 100%; border: 1px solid var(--line); border-radius: 20px;
-    padding: 14px 16px; font-size: 16px; resize: none; background: var(--card); color: var(--text); }
+  #root textarea { width: 100%; border: 1px solid var(--linie); border-radius: 20px;
+    padding: 14px 16px; font-size: 16px; resize: none; background: var(--flaeche); color: var(--text); }
 
-  #root .savebar { position: fixed; bottom: 0; left: 0; right: 0; padding: 12px 16px calc(16px + env(safe-area-inset-bottom));
-    background: linear-gradient(to top, #0A0A0A 72%, rgba(10,11,13,0)); z-index: 30; }
-  #root .savebar .inner { max-width: 460px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
-  #root .save { width: 100%; padding: 17px; border-radius: 18px; font-size: 16px; font-weight: 800; letter-spacing: .01em;
-    background: var(--grad); color: #fff; }
-  #root .save[disabled] { background: #191919; color: #5a5a5a; box-shadow: none; border: 1px solid var(--line2); }
-  #root .timer { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 18px;
-    background: rgba(20,20,20,.94); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-    border: 1px solid rgba(217,119,87,.45); color: #E6A58C; font-size: 13px; font-weight: 700;
-    }
-  #root .timer.done { border-color: rgba(63,191,106,.5); color: var(--lime); }
-  #root .timer b { font-size: 30px; font-weight: 800; color: #fff; letter-spacing: -.02em; }
-  #root .timer .x { margin-left: auto; font-size: 13px; font-weight: 700; padding: 8px 12px; border-radius: 12px;
-    background: #1f1f1f; color: var(--text); border: 1px solid var(--line2); }
-  #root .timer .bar { flex: 1; height: 6px; border-radius: 3px; background: rgba(255,255,255,.07); overflow: hidden; }
-  #root .timer .bar i { display: block; height: 100%; background: var(--grad); border-radius: 3px; }
-
-  #toast { position: fixed; bottom: 170px; left: 0; right: 0; display: flex; justify-content: center;
+  #toast { position: fixed; bottom: 110px; left: 0; right: 0; display: flex; justify-content: center;
     pointer-events: none; z-index: 40; }
   #toast span { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; background: #F2F2F2; color: #0A0A0A; font-size: 13px; font-weight: 700; padding: 10px 18px;
     border-radius: 999px; max-width: 90%; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
   #root .err { margin: 12px 16px 0; background: rgba(224,85,85,.1); border: 1px solid rgba(224,85,85,.35); color: #F08A8A;
     font-size: 12.5px; padding: 10px 12px; border-radius: 14px; }
-  #root .empty { border: 1px dashed var(--line2); border-radius: 20px; padding: 40px 16px; text-align: center; }
+  #root .empty { border: 1px dashed var(--linie); border-radius: 20px; padding: 40px 16px; text-align: center; }
   #root .empty p { color: var(--mute); font-size: 14px; margin: 0 0 12px; }
   #root .sess { font-size: 12.5px; display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; }
-  #root .sess .n { color: #B4B4B4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  #root .sess .n.warm { color: var(--dim); }
-  #root .meta { margin: 10px 0 0; padding-top: 10px; border-top: 1px solid var(--line);
+  #root .sess .n { color: var(--mute); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #root .meta { margin: 10px 0 0; padding-top: 10px; border-top: 1px solid var(--linie);
     font-size: 12px; color: var(--mute); }
   #root .exp textarea { font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 10px; line-height: 1.4; background: var(--card2); }
+    font-size: 10px; line-height: 1.4; background: var(--bg); }
   #root .big { width: 100%; padding: 15px; border-radius: 16px; font-size: 15px; font-weight: 800;
-    background: var(--grad); color: #fff; margin-top: 12px; }
-  #root p[style*="color:#334155"] { color: var(--text) !important; }
-  #root p[style*="color:#64748b"], #root span[style*="color:#94a3b8"] { color: var(--mute) !important; }
-  #root input.val { border: none; background: transparent; border-radius: 0; width: 100%; padding: 10px 0;
-    font-size: 28px; font-weight: 800; color: #fff; }
-  #root input.val.beat { color: var(--hot); }
-  @media (prefers-reduced-motion: reduce) { #root * { transition: none !important; } }
+    background: var(--hot); color: var(--auf-hot); margin-top: 12px; }
+
+#root, #root * { box-sizing: border-box; }
+#root {
+  --bg: #0A0A0A; --flaeche: #161616; --flaeche2: #212121; --linie: rgba(255,255,255,.08);
+  --text: #F5F5F5; --mute: #B4B4B4; --dim: #8E8E8E;
+  --hot: #D97757; --auf-hot: #160B07; --lime: #3FBF6A; --amber: #E0B23C;
+  --zahl: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: var(--text); max-width: 460px; margin: 0 auto; min-height: 100vh; padding: 0 16px calc(120px + env(safe-area-inset-bottom));
+}
+#root button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+#root button:focus-visible, #root input:focus-visible { outline: 2px solid var(--hot); outline-offset: 2px; }
+#root .ico { width: 20px; height: 20px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round; display: block; }
+
+/* Kopf */
+#root .kopf { display: flex; align-items: center; justify-content: space-between; padding: 14px 0 10px; }
+#root .kopf .tagwahl { display: flex; align-items: center; gap: 6px; font-size: 24px; font-weight: 700; letter-spacing: -.02em; min-height: 44px; }
+#root .kopf .tagwahl .ico { color: var(--dim); transition: transform .2s ease; }
+#root .kopf .tagwahl[aria-expanded="true"] .ico { transform: rotate(180deg); }
+#root .rund { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%; background: var(--flaeche); display: grid; place-items: center; color: var(--mute); }
+#root .wahl { background: var(--flaeche); border-radius: 20px; padding: 6px; margin-bottom: 12px; }
+#root .wahl[hidden] { display: none; }
+#root .wahl .day { display: flex; width: 100%; justify-content: space-between; padding: 13px 14px; border-radius: 14px; font-size: 16px; font-weight: 600; text-align: left; }
+#root .wahl .day.on { background: var(--flaeche2); }
+#root .wahl .day span { color: var(--dim); font-size: 13px; font-weight: 500; }
+#root .fort { display: flex; gap: 4px; }
+#root .fort i { flex: 1; height: 4px; border-radius: 2px; background: var(--flaeche2); overflow: hidden; }
+#root .fort i b { display: block; height: 100%; background: var(--text); border-radius: 2px; transition: width .35s ease; }
+#root .fort i.jetzt b { background: var(--hot); }
+#root .start { display: flex; align-items: center; justify-content: space-between; min-height: 44px; margin: 10px 0 12px; font-size: 14px; color: var(--mute); }
+#root .start .frische { display: flex; align-items: center; gap: 2px; }
+#root .start .frische button { width: 34px; height: 44px; display: grid; place-items: center; }
+#root .start .frische button i { width: 28px; height: 28px; border-radius: 50%; background: var(--flaeche); display: grid; place-items: center;
+  font: 600 13px var(--zahl); color: var(--mute); }
+#root .start .frische button.on i { background: var(--text); color: var(--bg); }
+
+/* Offene Uebung */
+#root [id^="card_"] { scroll-margin-top: calc(env(safe-area-inset-top) + 12px); }
+#root .offen { background: var(--flaeche); border-radius: 28px; padding: 18px 18px 8px; margin: 4px 0; }
+#root .paar { display: flex; background: var(--bg); border-radius: 14px; padding: 3px; margin-bottom: 16px; }
+#root .paar button { flex: 1; min-width: 0; min-height: 38px; padding: 0 8px; border-radius: 11px; font-size: 13px; font-weight: 600; color: var(--dim);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#root .paar button.on { background: var(--flaeche2); color: var(--text); }
+#root .uekopf { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+#root .uekopf h2 { margin: 0; font-size: 22px; line-height: 1.15; font-weight: 700; letter-spacing: -.02em; text-wrap: balance; }
+#root .uekopf p { margin: 5px 0 0; font-size: 14px; color: var(--mute); }
+#root .uekopf .rund { background: var(--flaeche2); margin: -4px -4px 0 0; }
+#root .hinweis { display: flex; gap: 8px; margin: 14px 0 0; font-size: 13.5px; line-height: 1.4; color: var(--mute); }
+#root .hinweis .ico { width: 18px; height: 18px; margin-top: 1px; }
+#root .hinweis.warn .ico { color: var(--amber); }
+#root .hinweis.hoch .ico { color: var(--lime); }
+
+/* Satz-Chips */
+#root .chips { display: flex; gap: 6px; margin-top: 16px; }
+#root .chip { flex: 1; min-width: 0; height: 44px; border-radius: 13px; font: 600 17px var(--zahl); font-variant-numeric: tabular-nums; color: var(--dim);
+  position: relative; box-shadow: inset 0 0 0 1px var(--linie); }
+#root .chip.da { background: var(--flaeche2); color: var(--text); box-shadow: none; }
+#root .chip.jetzt { box-shadow: inset 0 0 0 2px var(--hot); color: var(--text); }
+#root .chip.mehr::after { content: ""; position: absolute; top: 6px; right: 6px; width: 6px; height: 6px; border-radius: 50%; background: var(--lime); }
+#root .chip.plus { flex: 0 0 38px; display: grid; place-items: center; box-shadow: none; }
+#root .chip.plus .ico { width: 18px; height: 18px; }
+
+/* Buehne: feste Hoehe, damit beim Wechsel nichts springt */
+#root .buehne { min-height: 336px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 16px 0 4px; }
+#root .buehne .label { margin: 0; font-size: 14px; font-weight: 600; color: var(--mute); }
+#root .buehne .label.gut { color: var(--lime); }
+#root .wert { display: flex; align-items: center; justify-content: space-between; width: 100%; margin: 6px 0 0; }
+#root .wert > button { width: 68px; height: 68px; border-radius: 50%; background: var(--flaeche2); display: grid; place-items: center; }
+#root .wert > button .ico { width: 26px; height: 26px; }
+#root .wert .mitte { flex: 1; min-width: 0; display: flex; align-items: baseline; justify-content: center; }
+#root input.gross { width: 2.1em; padding: 0; border: 0; background: transparent; text-align: center; color: var(--text); font: 700 92px/1.1 var(--zahl);
+  font-variant-numeric: tabular-nums; letter-spacing: -.04em; -moz-appearance: textfield; appearance: textfield; border-radius: 16px; }
+#root input.gross::-webkit-inner-spin-button, #root input.gross::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+#root input.gross::placeholder { color: #4a4a4a; opacity: 1; }
+#root .buehne .verg { margin: 0 0 18px; min-height: 20px; font-size: 14px; color: var(--mute); }
+#root .buehne .verg b { color: var(--text); font-weight: 600; }
+#root .buehne .verg.besser { color: var(--lime); }
+#root .los { width: 100%; height: 60px; border-radius: 20px; background: var(--hot) !important; color: var(--auf-hot) !important; font-size: 18px; font-weight: 700; letter-spacing: -.01em;
+  display: flex; align-items: center; justify-content: center; gap: 8px; }
+#root .los .ico { width: 22px; height: 22px; stroke-width: 2.6; }
+#root .los[disabled] { background: var(--flaeche2) !important; color: var(--dim) !important; }
+#root .los.ruhig { background: var(--flaeche2) !important; color: var(--text) !important; }
+
+/* Pausenring */
+#root .ring { position: relative; width: 208px; height: 208px; }
+#root .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); display: block; }
+#root .ring circle { fill: none; stroke-width: 9; stroke: var(--flaeche2); }
+#root .ring .lauf { stroke: var(--hot); stroke-linecap: round; transition: stroke-dashoffset .5s linear; }
+#root .ring b { position: absolute; inset: 0; display: grid; place-items: center; font: 700 56px var(--zahl); font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+#root .naechst { margin: 12px 0 14px; font-size: 14px; color: var(--mute); }
+#root .naechst b { color: var(--text); font-weight: 600; }
+#root .zwei { display: flex; gap: 8px; width: 100%; }
+#root .zwei button { flex: 1; height: 48px; border-radius: 16px; background: var(--flaeche2); font-size: 15px; font-weight: 600; }
+
+/* Reserve */
+#root .frage { margin: 0 0 4px; font-size: 20px; font-weight: 700; letter-spacing: -.02em; text-wrap: balance; }
+#root .stufen { display: flex; gap: 8px; width: 100%; margin: 20px 0 12px; }
+#root .stufen button { flex: 1; height: 68px; border-radius: 18px; background: var(--flaeche2); font: 700 24px var(--zahl); }
+#root .stufen button.on { background: var(--text); color: var(--bg); }
+
+/* Fuss der Karte */
+#root .fuss { display: flex; justify-content: space-between; border-top: 1px solid var(--linie); margin-top: 12px; }
+#root .fuss button { min-height: 48px; font-size: 14px; font-weight: 500; color: var(--mute); display: flex; align-items: center; gap: 6px; }
+#root .fuss .ico { width: 16px; height: 16px; }
+
+/* Uebrige Uebungen: Liste ohne Kaesten */
+#root .zeile { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px; padding: 10px 4px; text-align: left; border-bottom: 1px solid var(--linie); }
+#root .zeile .nr { width: 26px; height: 26px; flex: 0 0 auto; border-radius: 50%; display: grid; place-items: center; font: 600 13px var(--zahl); color: var(--dim); box-shadow: inset 0 0 0 1.5px var(--linie); }
+#root .zeile.fertig .nr { background: rgba(63,191,106,.16); color: var(--lime); box-shadow: none; }
+#root .zeile .nr .ico { width: 15px; height: 15px; stroke-width: 3; }
+#root .zeile .zt { display: block; font-size: 16px; font-weight: 600; }
+#root .zeile .zs { display: block; margin-top: 2px; font-size: 13.5px; color: var(--mute); font-variant-numeric: tabular-nums; }
+#root .zeile.fertig .zt { color: var(--mute); font-weight: 500; }
+#root .zeile > .ico { margin-left: auto; }
+#root .zeile .achtung { color: var(--amber); }
+#root .zeile .steig { color: var(--lime); }
+
+/* Untere Leiste: Mini-Timer oder Speichern, sonst leer */
+#root .unten { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 24px 16px calc(14px + env(safe-area-inset-bottom));
+  background: linear-gradient(to top, #0A0A0A 60%, rgba(10,10,10,0)); pointer-events: none; }
+#root .unten > * { pointer-events: auto; max-width: 428px; margin: 0 auto; }
+#root .mini { display: flex; align-items: center; gap: 14px; height: 60px; padding: 0 8px 0 18px; border-radius: 20px; background: var(--flaeche2); }
+#root .mini b { font: 700 24px var(--zahl); font-variant-numeric: tabular-nums; }
+#root .mini span { flex: 1; font-size: 14px; color: var(--mute); }
+#root .mini button { height: 44px; padding: 0 16px; border-radius: 14px; background: rgba(255,255,255,.08); font-size: 14px; font-weight: 600; }
+#root .ende { width: 100%; min-height: 52px; margin-top: 18px; font-size: 15px; font-weight: 600; color: var(--mute); }
+
+/* Abschluss */
+#root .fazit { padding: 36px 0 8px; text-align: center; }
+#root .fazit .haken { width: 72px; height: 72px; margin: 0 auto 18px; border-radius: 50%; background: rgba(63,191,106,.16); color: var(--lime); display: grid; place-items: center; }
+#root .fazit .haken .ico { width: 36px; height: 36px; stroke-width: 2.6; }
+#root .fazit h1 { margin: 0; font-size: 30px; letter-spacing: -.03em; text-wrap: balance; }
+#root .fazit p { margin: 8px 0 0; font-size: 15px; color: var(--mute); }
+#root .erg { display: flex; align-items: center; gap: 12px; min-height: 64px; border-bottom: 1px solid var(--linie); }
+#root .erg > span { flex: 1; min-width: 0; }
+#root .erg .zt { display: block; font-size: 15px; font-weight: 600; }
+#root .erg .zs { display: block; margin-top: 2px; font-size: 13.5px; color: var(--mute); font-variant-numeric: tabular-nums; }
+#root .erg .neu { flex: 0 0 auto; width: 78px; text-align: right; font-size: 13.5px; font-weight: 600; color: var(--mute); }
+#root .erg .neu.best { color: var(--lime); }
+#root .funke { width: 64px; height: 24px; flex: 0 0 auto; overflow: visible; }
+
+/* Bewegung: nur CSS, damit render() synchron bleibt */
+@keyframes rein { from { opacity: 0; transform: translateY(10px); } }
+@keyframes puls { 40% { transform: scale(1.09); } }
+@keyframes zeichnen { from { stroke-dashoffset: 24; } }
+#root .rein { animation: rein .28s cubic-bezier(.2,.8,.2,1); }
+#root .puls { animation: puls .18s ease; }
+#root .zieh path { stroke-dasharray: 24; animation: zeichnen .35s ease .08s backwards; }
+#root button { transition: transform .1s ease, background .15s ease; }
+#root button:active { transform: scale(.95); }
+@media (prefers-reduced-motion: reduce) { #root *, #root { animation: none !important; transition: none !important; } }
+
+/* Nur in der App */
+#root main.sp { display: flex; flex-direction: column; gap: 12px; padding-top: 6px; }
+#root .card { border: 0; border-radius: 24px; }
+#root .chips { flex-wrap: wrap; }
+#root .chip { flex: 1 0 38px; }
+#root .chip.plus { flex: 0 0 38px; }
+#root .datum { position: relative; display: flex; align-items: center; min-height: 44px; }
+#root .datum.nachtrag { color: var(--amber); }
+#root .start .datum input { position: absolute; inset: 0; width: 100%; opacity: 0; }
+#root .wahl .row { padding: 8px 8px 6px; }
+#root .rand { margin: 0 0 12px; }
+#root .err { margin: 0 0 12px; }
+#root .aufw { margin: 0 0 12px; font-size: 13.5px; line-height: 1.4; color: var(--dim); }
+#root .offen .hist { margin-top: 14px; }
+#root .offen .tags { justify-content: center; margin-top: 12px; }
+#root .offen .optbody { margin: 0 -18px -8px; border-radius: 0 0 28px 28px; }
+#root .offen .optbody .tags { justify-content: flex-start; margin-top: 0; }
+#root .fuss button { min-width: 0; text-align: left; }
+#root .fuss .pain { color: var(--amber); }
+#root .fuss button:last-child:not(:first-child) { flex: 0 0 auto; }
+#root .zeile .tag { margin-left: auto; flex: 0 0 auto; }
+#root .gross.lang { font-size: 68px !important; }
+#root .mitte small { font: 600 24px var(--zahl); color: var(--mute); }
+#root .stufen.sek button { font-size: 18px; }
+#root details.flach { border-bottom: 1px solid var(--linie); }
+#root details.flach > summary { min-height: 64px; align-items: center; padding: 10px 4px; font-size: 16px; }
+#root main.sp details.flach + details.flach { margin-top: -12px; }
+#root details.flach .pad { padding: 0 4px 16px; }
+#root summary .ico { width: 18px; height: 18px; color: var(--dim); transition: transform .2s ease; }
+#root details[open] > summary .ico { transform: rotate(180deg); }
+#root summary .mono { display: flex; align-items: center; gap: 8px; }
+#root .notiz { margin-top: 14px; }
+#root .auswahl { position: relative; }
+#root .auswahl select { appearance: none; -webkit-appearance: none; padding-right: 42px; }
+#root .auswahl .ico { position: absolute; right: 13px; top: 13px; pointer-events: none; color: var(--dim); }
+#root .leiste { display: flex; gap: 6px; flex-wrap: wrap; }
 </style>
 </head>
 <body>
@@ -472,7 +537,8 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
     planId: "a", dayIdx: 0, view: "log", persistProven: false, date: null,
     entries: {}, energy: null, note: "", issues: [], issueNote: "", bw: "",
     openOpts: {}, openHist: {}, editId: null, dirty: false,
-    confirmSwitch: null, confirmSave: false, timer: null, skipWahl: null, startTag: null
+    confirmSwitch: null, confirmSave: false, timer: null, skipWahl: null, startTag: null,
+    openEx: null, satz: null, wahl: false, vorbei: false, anim: true, scrollZu: null
   };
 
   function plan() { return PLANS[S.planId]; }
@@ -584,6 +650,8 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
           e.rpeAlt = g.rpe == null ? null : g.rpe;
         }
       }
+      // Gespeicherte Uebungen gelten als beendet, sonst fragt die App nach nie gemachten Saetzen
+      if (filledSets(e.sets).length) e.ende = true;
       o[ex.id] = e;
     });
     S.entries = ordneSS(o); S.energy = s.energy == null ? null : s.energy; S.note = s.note || "";
@@ -602,7 +670,7 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
     S.startTag = null;
     var d = formTag(), dayId = day().id;
     var s = sortedSessions().filter(function (x) { return x.date === d && x.dayId === dayId; })[0];
-    S.openOpts = {}; S.openHist = {}; S.confirmSave = false; S.openEx = null;
+    S.openOpts = {}; S.openHist = {}; S.confirmSave = false; S.openEx = null; S.satz = null; S.skipWahl = null; S.anim = true;
     if (s) fillFromSession(s); else resetForm();
   }
 
@@ -819,13 +887,14 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
     var fehltId = fehlt.length ? fehlt[0].id : "";
     fehlt = fehlt.map(function (ex) { return ex.name.split(" (")[0]; });
     var ohneFrische = S.energy === null && !S.editId;
-    if ((fehlt.length || ohneFrische) && !S.confirmSave) {
+    var unbest = d.ex.filter(function (ex) { return S.entries[ex.id].vor != null && !S.entries[ex.id].skip; });
+    if ((fehlt.length || ohneFrische || unbest.length) && !S.confirmSave) {
+      if (unbest.length) { S.openEx = unbest[0].id; S.satz = null; }
+      else if (fehlt.length) { S.openEx = fehltId; S.satz = null; S.entries[fehltId].ende = true; }
       S.confirmSave = true;
-      flash((ohneFrische ? "Frische fehlt" + (fehlt.length ? ", " : "") : "") +
-        (fehlt.length ? "Reserve fehlt: " + fehlt.join(", ") : "") + " — nochmal tippen speichert trotzdem");
-      if (!ohneFrische && !istOffen(fehltId)) { S.openEx = fehltId; render(); }
-      var ziel = ohneFrische ? document.querySelector(".energie")
-        : document.querySelector('[data-act="rir"][data-ex="' + fehltId + '"]');
+      flash([unbest.length ? "Satz bei " + unbest[0].name.split(" (")[0] + " nicht bestätigt" : "", ohneFrische ? "Frische fehlt" : "",
+        fehlt.length ? "Reserve fehlt: " + fehlt.join(", ") : ""].filter(Boolean).join(", ") + " — nochmal tippen speichert trotzdem");
+      var ziel = document.querySelector(ohneFrische && !unbest.length ? ".energie" : ".buehne");
       if (ziel) ziel.scrollIntoView({ block: "center" });
       return;
     }
@@ -957,78 +1026,75 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
       ? day().ex.filter(function (x) { return x.id === e.ss; })[0] || null : null;
   }
   function startPause(exId) {
-    var e = S.entries[exId];
+    var ex = exVon(exId), e = S.entries[exId];
     if (!e) return;
     bildschirmAn(true);
+    S.timer = null;
+    if (S.editId || S.date) return;                    // Nachtrag: keine Pause
     // Supersatz: Pause erst, wenn die Runde fertig ist
-    var pEx = partner(e);
-    if (pEx && !S.entries[pEx.id].skip) {
-      var ich = filledSets(e.sets).length, er = filledSets(S.entries[pEx.id].sets).length;
-      if (er < ich && er < pEx.sets) {
-        S.timer = { hinweis: "Weiter mit " + pEx.name.split(" (")[0] };
-        updateTimer();
-        return;
-      }
-    }
-    var ex = day().ex.filter(function (x) { return x.id === exId; })[0];
+    var p = paarPartner(ex);
+    if (p && hatOffeneSaetze(p) && filledSets(S.entries[p.id].sets).length < filledSets(e.sets).length) return;
     var dauer = e.pause || STANDARD_PAUSE;
-    S.timer = { end: Date.now() + dauer * 1000, total: dauer, name: ex.name.split(" (")[0], piept: false };
-    updateTimer();
+    S.timer = { end: Date.now() + dauer * 1000, total: dauer };
   }
-  function timerHTML() {
-    var t = S.timer;
-    if (!t) return "";
-    if (t.hinweis) {
-      return '<div class="timer" id="timer"><span>⇄ ' + esc(t.hinweis) + '</span><button class="x" data-act="timer-stop">OK</button></div>';
-    }
-    var rest = (t.end - Date.now()) / 1000;
-    if (rest <= 0) {
-      return '<div class="timer done" id="timer"><span>Pause vorbei · ' + esc(t.name) +
-        '</span><button class="x" data-act="timer-stop">OK</button></div>';
-    }
-    var pct = Math.max(0, Math.min(100, 100 - rest / t.total * 100));
-    return '<div class="timer" id="timer"><b class="mono">' + mmss(rest) + '</b>' +
-      '<span class="bar"><i style="width:' + pct + '%"></i></span>' +
-      '<button class="x" data-act="timer-plus">+30</button>' +
-      '<button class="x" style="margin-left:0" data-act="timer-stop">Stopp</button></div>';
-  }
+  /* Waehrend der Pause nur Zahl und Ring nachziehen, kein render() */
   function updateTimer() {
-    var el = document.getElementById("timer");
-    var t = S.timer;
-    if (t && Date.now() >= t.end && !t.piept) { t.piept = true; beep(); }
-    if (t && Date.now() >= t.end + 20000) S.timer = null;   // nach 20 s ausblenden
-    if (el) {
-      var html = timerHTML();
-      if (html) el.outerHTML = html; else el.remove();
-    } else if (S.timer && S.view === "log") {
-      var inner = document.querySelector(".savebar .inner");
-      if (inner) inner.insertAdjacentHTML("afterbegin", timerHTML());
+    if (!S.timer) return;
+    var rest = (S.timer.end - Date.now()) / 1000, el = document.getElementById("timer");
+    if (rest <= 0) {
+      S.timer = null; S.vorbei = true;
+      if (rest > -5) beep();                           // war die App laenger weg: nicht mehr piepen
+      zeichneSpaeter();
+      return;
     }
+    if (!el) return;
+    el.querySelector("b").textContent = mmss(Math.ceil(rest));
+    var l = el.querySelector(".lauf");
+    if (l) l.setAttribute("stroke-dashoffset", UMFANG * (1 - rest / S.timer.total));
   }
-  setInterval(function () { if (S.timer) updateTimer(); }, 500);
+  /* Wer gerade tippt, darf Fokus und Tastatur nicht verlieren */
+  function tippt() { var x = document.activeElement; return !!x && /^(INPUT|TEXTAREA|SELECT)$/.test(x.tagName); }
+  function zeichneSpaeter() {
+    S.offenZeichnen = tippt();
+    if (!S.offenZeichnen && S.view === "log") render();
+  }
+  setInterval(updateTimer, 500);
 
   /* ------------------------ Render ------------------------ */
-  /* Rechts im Satz: leeres Feld mit Vorwert -> uebernehmen, sonst loeschen.
-     39 % der Saetze sind gleich dem letzten Mal (12/2026). */
-  function satzKnopf(exId, i, wert, ghost, extra) {
-    var d = ' data-ex="' + exId + '" data-i="' + i + '" ';
-    if (wert === null && ghost !== null) {
-      return '<button class="clr take" data-act="take"' + d + 'aria-label="' + ghost + ' vom letzten Mal übernehmen">✓</button>';
-    }
-    return '<button class="clr" data-act="clr"' + d + 'aria-label="' +
-      (extra && wert === null ? "Satz entfernen" : "zurücksetzen") + '"' +
-      (wert === null && !extra ? ' style="visibility:hidden"' : '') + '>×</button>';
-  }
   function titel(id, name, e) {
     return id === "chinup" && e.griff === "Ober" ? "Klimmzug (statt Chin-up)" : name;
   }
-  /* Nur die aktuelle Uebung (mit Supersatz-Partner) ist aufgeklappt.
-     S.openEx: null = automatisch die naechste offene, "" = keine, sonst id. */
+  /* ---------- [APP] Symbole ---------- */
+  var ICO = {
+    haken: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', plus: '<path d="M12 5v14M5 12h14"/>', minus: '<path d="M5 12h14"/>',
+    ab: '<path d="M6 9l6 6 6-6"/>', hoch: '<path d="M12 19V5M6 11l6-6 6 6"/>', warn: '<path d="M12 4L2.8 19.5h18.4zM12 10v4.5M12 17.2v.1"/>',
+    kurve: '<path d="M4 18l5-6 4 3 7-9"/>', uhr: '<path d="M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2"/>', zu: '<path d="M6 6l12 12M18 6L6 18"/>', regler: '<path d="M4 8h9M17 8h3M4 16h3M11 16h9M15 6v4M9 14v4"/>'
+  };
+  function ico(n, cls) { return '<svg class="ico' + (cls ? " " + cls : "") + '" viewBox="0 0 24 24" aria-hidden="true">' + ICO[n] + '</svg>'; }
+
+
+  /* ---------- Ablauf ----------
+     Aufgeklappt ist nur die aktuelle Uebung, im Supersatz als Paar auf einer Karte.
+     S.openEx: null = automatisch die naechste offene, "" = keine, sonst id.
+     S.satz: von Hand gewaehlter Satz (Korrektur), sonst null.
+     e.vor: eingestellter, noch nicht mit "Geschafft" bestaetigter Wert. */
+  function exVon(id) { return day().ex.filter(function (x) { return x.id === id; })[0] || null; }
+  function paarPartner(ex) {
+    var p = partner(S.entries[ex.id]);
+    return p && !S.entries[p.id].skip && !S.entries[ex.id].skip ? p : null;
+  }
+  function paar(ex) {
+    var p = paarPartner(ex);
+    return p ? day().ex.filter(function (x) { return x === ex || x === p; }) : [ex];
+  }
+  function hatOffeneSaetze(ex) {
+    var e = S.entries[ex.id];
+    if (e.skip || e.ende) return false;
+    return ex.total ? sum(e.sets) < ex.total[0] : e.sets.some(function (v) { return !(v > 0); });
+  }
   function istFertig(ex) {
     var e = S.entries[ex.id];
-    if (e.skip) return true;
-    var voll = ex.total ? sum(e.sets) >= ex.total[0] : filledSets(e.sets).length >= ex.sets;
-    return voll && (ex.warmup || e.rir != null || e.rpeAlt != null);
+    return !!e.skip || (!hatOffeneSaetze(ex) && (ex.warmup || e.rir != null || e.rpeAlt != null));
   }
   function offeneUebung() {
     if (S.openEx == null) {
@@ -1037,337 +1103,336 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
     }
     return S.openEx;
   }
-  function istOffen(id) {
-    var o = offeneUebung();
-    return o === id || (!!o && !!S.entries[o] && S.entries[o].ss === id);
+  function aktiverSatz(ex) {
+    if (S.satz != null) return S.satz;
+    if (!hatOffeneSaetze(ex)) return -1;
+    var sets = S.entries[ex.id].sets;
+    for (var i = 0; i < sets.length; i++) if (!(sets[i] > 0)) return i;
+    sets.push(null);                                   // nur bei Gesamtzeit: weiterer Satz noetig
+    return sets.length - 1;
   }
-  /* true, wenn die Uebung (und ihr Partner) gerade fertig wurde und es weitergeht */
-  function weiter(id, warFertig) {
-    var ex = day().ex.filter(function (x) { return x.id === id; })[0];
-    if (S.editId || warFertig || !ex || !istOffen(id) || !istFertig(ex)) return false;
-    var p = partner(S.entries[id]);
-    if (p && !istFertig(p)) return false;
-    S.openEx = null;
-    S.scrollZu = offeneUebung();
-    return true;
+  /* Nach jedem Satz und jeder Reserve: erst wer im Paar weniger Saetze hat,
+     dann fehlende Reserve, dann die naechste Uebung. */
+  function naechste(ex) {
+    S.satz = null;
+    if (S.editId) return;
+    var gruppe = paar(ex), vorher = S.openEx;
+    var offen = gruppe.filter(hatOffeneSaetze).sort(function (a, b) {
+      return filledSets(S.entries[a.id].sets).length - filledSets(S.entries[b.id].sets).length; });
+    var ziel = offen[0] || gruppe.filter(function (x) { return !istFertig(x); })[0];
+    S.openEx = ziel ? ziel.id : null;
+    offeneUebung();
+    S.anim = S.openEx !== vorher;
+    if (S.anim && S.openEx) S.scrollZu = S.openEx;
+    if (day().ex.every(istFertig)) S.timer = null;     // nach der letzten Uebung keine Pause mehr
   }
-  function kopfzeile(ex, e, last, ready, goal) {
-    var f = filledSets(e.sets), teile = [];
-    if (f.length) {
-      teile.push((istFertig(ex) ? "✓ " : f.length + "/" + ex.sets + " · ") + setsStr(e.sets, ex.unit));
-      if (!ex.warmup) teile.push(e.v2 && e.rir != null ? reserveText(ex.unit, e.rir) : e.rpeAlt != null ? "RPE " + e.rpeAlt : "Reserve fehlt");
-    } else {
-      teile.push(ex.total ? goal.replace("Ziel ", "") : ex.sets + " × " + ex.min + "–" + ex.max + (ex.unit === "sec" ? " s" : ""));
-      if (last) teile.push("letztes Mal " + setsStr(last.sets, ex.unit));
-    }
-    var warn = e.schmerz || (last && last.schmerz > 3 && !ex.warmup);
-    return '<button class="card zeile' + (istFertig(ex) ? " fertig" : "") + '" id="card_' + ex.id + '" data-act="open" data-ex="' + ex.id +
-      '" aria-expanded="false"><span class="zt">' + esc(titel(ex.id, ex.name, e)) +
-      (ready && !f.length ? ' <span class="hoch" title="Steigerung möglich">↑</span>' : "") +
-      (warn ? ' <span class="warnz" title="Schmerz">⚠</span>' : "") +
-      '</span><span class="zs mono">' + esc(teile.join(" · ")) + '</span></button>';
+  function modus(ex) {
+    if (S.satz != null) return "korrektur";
+    if (!hatOffeneSaetze(ex)) return "reserve";
+    return S.timer ? "pause" : "satz";
   }
-
-  function exerciseCard(ex, hist) {
-    var e = S.entries[ex.id];
-    var m = meta(ex);
-    var key = variantKey(e);
+  /* Vergleichseinheit: gleiche Ausfuehrung, sonst die letzte ueberhaupt */
+  function vorlage(ex) {
+    var hist = histByEx(S.editId)[ex.id] || [], key = variantKey(S.entries[ex.id]);
     var same = hist.filter(function (x) { return x.key === key; });
-    var last = same[0] || null;
-    var lastAny = hist[0] || null;
-    var isTotal = !!ex.total;
-    var cur = sum(e.sets);
-    var doneN = filledSets(e.sets).length;
+    return { hist: hist, same: same, last: same[0] || null, any: hist[0] || null, q: same[0] || hist[0] || null };
+  }
 
-    // Bestwert in derselben Variante: hoechster Einzelsatz bzw. hoechste Summe bei Gesamtzeit
-    var best = null;
-    same.forEach(function (x) {
-      var w = isTotal ? sum(x.sets) : Math.max.apply(null, filledSets(x.sets));
-      if (best === null || w > best.w) best = { w: w, date: x.date };
-    });
+  /* ---------- Bausteine ---------- */
+  function einheit(ex) { return ex.unit === "sec" ? " s" : ""; }
+  function resWert(unit, r) { return unit === "sec" ? (r >= 15 ? "mehr" : r + " s") : (r >= 4 ? "4+" : String(r)); }
+  function zielRes(ex) { return ex.rirZiel ? ex.rirZiel.replace(/^[RS]IR /, "") + einheit(ex) : ""; }
+  function setsLang(sets, unit) { return filledSets(sets).join(" / ") + (unit === "sec" ? " s" : ""); }
+  function hinweis(art, symbol, text) { return '<p class="hinweis ' + art + '">' + ico(symbol) + '<span>' + esc(text) + '</span></p>'; }
+  function obereGrenze(ex, last) {
+    if (ex.warmup || !last) return false;
+    var f = filledSets(last.sets);
+    return ex.total ? sum(last.sets) >= ex.total[1] : f.length >= ex.sets && f.every(function (v) { return v >= ex.max; });
+  }
 
-    var ready = !ex.warmup && last && (isTotal
-      ? sum(last.sets) >= ex.total[1]
-      : filledSets(last.sets).length >= ex.sets && filledSets(last.sets).every(function (s) { return s >= ex.max; }));
+  function kopfHTML() {
+    if (S.view !== "log") {
+      return '<div class="kopf"><span class="tagwahl">' + (S.view === "fertig" ? "" : "Verlauf") + '</span>' +
+        '<button class="rund" data-act="view" aria-label="Zurück">' + ico("zu") + '</button></div>';
+    }
+    var dran = rotationIdx(), alle = day().ex, tag = formTag(), heute = tag === todayISO();
+    return '<div class="kopf"><button class="tagwahl" data-act="wahl" aria-expanded="' + S.wahl + '">' + esc(day().name) + ico("ab") + '</button>' +
+      '<button class="rund" data-act="view" aria-label="Verlauf">' + ico("kurve") + '</button></div>' +
+      '<div class="wahl"' + (S.wahl ? "" : " hidden") + '>' + plan().days.map(function (d, i) {
+        return '<button class="day' + (S.dayIdx === i ? " on" : "") + '" data-act="day" data-i="' + i + '">' + esc(d.name) +
+          '<span>' + esc(d.id) + (i === dran ? " · heute dran" : "") + '</span></button>';
+      }).join("") + '<div class="row">' + Object.keys(PLANS).filter(function (id) { return !PLANS[id].versteckt || S.planId === id; }).map(function (id) {
+        return '<button class="chip-d' + (S.planId === id ? " on" : "") + '" data-act="plan" data-p="' + id + '">' + PLANS[id].label + '</button>';
+      }).join("") + '</div></div>' +
+      '<div class="fort" role="img" aria-label="' + alle.filter(istFertig).length + ' von ' + alle.length + ' Übungen fertig">' + alle.map(function (x) {
+        var fertig = istFertig(x);
+        return '<i class="' + (fertig ? "" : "jetzt") + '"><b style="width:' +
+          (fertig ? 100 : Math.min(90, Math.round(filledSets(S.entries[x.id].sets).length / x.sets * 90))) + '%"></b></i>';
+      }).join("") + '</div>' +
+      '<div class="start energie"><label class="datum' + (heute ? "" : " nachtrag") + '">' + (heute ? "Heute, " : "Nachtrag, ") + fmt(tag) + '.' +
+      '<input type="date" aria-label="Datum" value="' + tag + '" max="' + todayISO() + '" data-fld="date"></label>' +
+      '<span class="frische">Frische&nbsp;' + [1, 2, 3, 4, 5].map(function (n) {
+        return '<button class="' + (S.energy === n ? "on" : "") + '" data-act="energy" data-n="' + n + '" aria-label="Frische ' + n + '"><i>' + n + '</i></button>';
+      }).join("") + '</span></div>';
+  }
 
-    var goal = isTotal
-      ? "Ziel " + (ex.total[0] === ex.total[1] ? ex.total[0] + " s gesamt" : ex.total[0] + "–" + ex.total[1] + " s gesamt")
-      : "Ziel " + ex.sets + " × " + ex.min + "–" + ex.max +
-        (ex.unit === "sec" ? "s" : ex.unit === "side" ? " pro Bein" : "") + (ex.rirZiel ? " · " + ex.rirZiel : "");
-
+  function zeileHTML(ex, nr) {
+    var e = S.entries[ex.id], f = filledSets(e.sets), fertig = istFertig(ex), v = vorlage(ex), t;
     if (e.skip) {
-      return '<div class="card warm" id="card_' + ex.id + '"><div class="simple"><span>' + esc(ex.name) +
-        '<span style="display:block;font-size:12px;font-weight:400;color:#94a3b8">ausgelassen · ' + esc(e.skip) + '</span></span>' +
-        '<button class="tag" data-act="skip" data-ex="' + ex.id + '" data-v="">Doch machen</button></div></div>';
+      return '<div class="zeile" id="card_' + ex.id + '"><span class="nr">' + ico("minus") + '</span><span><span class="zt">' + esc(titel(ex.id, ex.name, e)) +
+        '</span><span class="zs">ausgelassen · ' + esc(e.skip) + '</span></span><button class="tag" data-act="skip" data-ex="' + ex.id + '" data-v="">Doch machen</button></div>';
     }
-
-    if (!istOffen(ex.id)) return kopfzeile(ex, e, last || lastAny, ready, goal);
-
-    var countCls = isTotal ? (cur >= ex.total[0] ? "full" : cur > 0 ? "part" : "")
-                           : (doneN >= ex.sets ? "full" : doneN > 0 ? "part" : "");
-    var countTxt = isTotal ? cur + " s" : doneN + "/" + ex.sets;
-
-    var h = '<div class="card' + (ex.warmup ? " warm" : "") + '" id="card_' + ex.id + '"><div class="pad">';
-    h += '<div class="exhead" data-act="open" data-ex="' + ex.id + '"><div style="min-width:0">';
-    if (ex.warmup) h += '<span class="eyebrow">Aufwärmen · locker</span>';
-    h += '<h3 class="exname">' + esc(titel(ex.id, ex.name, e)) + '</h3>';
-    var bes = e.v2 ? beschreibung(e) : (e.variant || "");
-    if (bes && !ex.warmup) h += '<div class="exvar">' + esc(bes) + '</div>';
-    h += '</div><span class="count ' + countCls + ' mono" id="cnt_' + ex.id + '">' + countTxt + '</span></div>';
-
-    h += '<div class="marks"><span class="goal">' + esc(goal) + '</span>';
-    if (partner(e)) h += '<span class="goal">⇄ Supersatz mit ' + esc(partner(e).name) + '</span>';
-    if (last) {
-      h += '<button class="lastbtn" data-act="hist" data-ex="' + ex.id + '">letztes Mal <b class="mono">' +
-        esc(setsStr(last.sets, ex.unit)) + '</b>' + (last.kg ? " +" + last.kg + "kg" : "") +
-        ' <span class="d">· ' + fmt(last.date) + '</span> ' + (S.openHist[ex.id] ? "▲" : "▼") + '</button>';
-      if (best && !ex.warmup) {
-        h += '<span class="best">Bestwert <b class="mono">' + best.w + (ex.unit === "sec" ? " s" : "") +
-          '</b> · ' + fmt(best.date) + '</span>';
-      }
-    } else if (lastAny) {
-      // Andere Ausfuehrung (oder Alt-Eintrag ohne Struktur): zeigen, aber kennzeichnen
-      h += '<button class="lastbtn" data-act="hist" data-ex="' + ex.id + '">letztes Mal <b class="mono">' +
-        esc(setsStr(lastAny.sets, ex.unit)) + '</b> <span class="d">· ' + fmt(lastAny.date) +
-        ' · andere Ausführung</span> ' + (S.openHist[ex.id] ? "▲" : "▼") + '</button>';
+    if (f.length) {
+      t = setsLang(e.sets, ex.unit) + (ex.warmup ? "" : e.rir != null ? " · Reserve " + resWert(ex.unit, e.rir) : e.rpeAlt != null ? " · RPE " + e.rpeAlt : " · Reserve fehlt");
     } else {
-      h += '<span class="nolast">noch kein Vorwert</span>';
+      t = (ex.total ? ex.total[0] + " s gesamt" : ex.sets + " × " + ex.min + "–" + ex.max + einheit(ex)) + (v.q ? " · letztes Mal " + setsStr(v.q.sets, ex.unit) : "");
     }
-    h += '</div>';
+    var warn = e.schmerz || (!f.length && v.any && v.any.schmerz > 3 && !ex.warmup);
+    return '<button class="zeile' + (fertig ? " fertig" : "") + '" id="card_' + ex.id + '" data-act="open" data-ex="' + ex.id + '">' +
+      '<span class="nr">' + (fertig ? ico("haken") : nr) + '</span><span><span class="zt">' + esc(titel(ex.id, ex.name, e)) + '</span><span class="zs">' + esc(t) + '</span></span>' +
+      (warn ? ico("warn", "achtung") : !f.length && obereGrenze(ex, v.last) ? ico("hoch", "steig") : "") + '</button>';
+  }
 
-    if (S.openHist[ex.id] && hist.length) {
-      h += '<div class="hist">';
-      hist.slice(0, 4).forEach(function (x) {
-        h += '<div><span class="l">' + fmt(x.date, true) + (x.text ? " · " + esc(x.text) : "") +
-          (x.schmerz ? " · ⚠ " + x.schmerz + "/10" : "") + '</span>' +
-          '<span class="r mono">' + esc(setsStr(x.sets, ex.unit)) + (x.kg ? " +" + x.kg : "") + '</span></div>';
-      });
-      h += '</div>';
-    }
+  function chipsHTML(ex, v) {
+    var akt = aktiverSatz(ex);
+    return '<div class="chips">' + S.entries[ex.id].sets.map(function (w, i) {
+      var g = vorwert(v.q, i), da = w > 0;
+      return '<button class="chip' + (da ? " da" : "") + (i === akt ? " jetzt" : "") + (da && g !== null && w > g ? " mehr" : "") +
+        '" data-act="chip" data-ex="' + ex.id + '" data-i="' + i + '" aria-label="Satz ' + (i + 1) + (da ? ": " + w : " offen") + '">' + (da ? w : g === null ? "–" : g) + '</button>';
+    }).join("") + '<button class="chip plus" data-act="addset" data-ex="' + ex.id + '" aria-label="Satz hinzufügen">' + ico("plus") + '</button></div>';
+  }
+  function vergleich(ex, w, g, v) {
+    if (g === null) return ["", v.q ? "letztes Mal kein Satz an dieser Stelle" : "Erster Eintrag"];
+    var zusatz = v.last ? "" : " · andere Ausführung";
+    if (w == null || w === g) return ["", "letztes Mal <b>" + g + einheit(ex) + "</b>" + zusatz];
+    return [w > g ? " besser" : "", (w > g ? "+" + (w - g) : "−" + (g - w)) + einheit(ex) + " gegenüber letztem Mal" + zusatz];
+  }
 
-    // Schonvariante: beim letzten Mal an dieser Uebung Schmerz ueber 3/10
-    if (lastAny && lastAny.schmerz > 3 && !ex.warmup) {
-      h += '<div class="warnbox">⚠ Letztes Mal (' + fmt(lastAny.date) + ') Schmerz ' + lastAny.schmerz + '/10' +
-        (lastAny.ort ? ' · ' + esc(lastAny.ort) : '') + '. Leichtere Option wählen (mit Band / negativ / im Stütz) und einen Satz weniger.</div>';
-    }
-
-    var zehn = (ex.id === "pullup" || ex.id === "chinup") && last &&
-      filledSets(last.sets).length >= ex.sets && filledSets(last.sets).every(function (s) { return s >= 10; });
-    if (zehn) {
-      h += '<div class="prog">↑ 10 in allen Sätzen — jetzt 2,5–5 kg Zusatzgewicht und wieder bei 5 starten. ' +
-        'Zusatzgewicht nur, wenn beim letzten Mal keine Beschwerden über 3/10.</div>';
-    } else if (ready) {
-      h += '<div class="prog">↑ ' + (isTotal
-        ? "Haltezeit erreicht — jetzt längere Sätze statt mehr Sätze"
-        : "Oberes Ende in allen Sätzen erreicht — jetzt schwerere Option (Ringe, Füße erhöht, Zusatzgewicht) und wieder unten im Bereich starten") + '</div>';
-    }
-
-    if (isTotal) {
-      h += '<p class="hint">So viele Sätze wie nötig — Satz beenden, sobald die Linie bricht, nicht wenn die Zeit um ist.</p>';
-    }
-
-    var ghostSrc = last || lastAny;
-    h += '<div class="sets">';
-    for (var i = 0; i < e.sets.length; i++) {
-      var v = e.sets[i];
-      var ghost = vorwert(ghostSrc, i);
-      var empty = v === null || v === undefined;
-      var beat = !empty && ghost !== null && v > ghost;
-      var extra = i >= ex.sets;
-      h += '<div class="setrow"><span class="setno mono' + (extra ? " extra" : "") + '">' + (i + 1) + '</span>' +
-        '<div class="step">' +
-        '<button data-act="dec" data-ex="' + ex.id + '" data-i="' + i + '" aria-label="weniger">−</button>' +
-        '<input class="val mono' + (beat ? " beat" : "") + '" type="number" inputmode="numeric" ' +
-        'pattern="[0-9]*" min="0" step="1" enterkeyhint="done" ' +
-        'id="s_' + ex.id + '_' + i + '" data-fld="set" data-ex="' + ex.id + '" data-i="' + i + '" ' +
-        'value="' + (empty ? "" : v) + '" placeholder="' + (ghost === null ? "–" : ghost) + '" ' +
-        'aria-label="Satz ' + (i + 1) + '">' +
-        (ex.unit === "sec" ? '<span class="unit">s</span>' : "") +
-        '<button data-act="inc" data-ex="' + ex.id + '" data-i="' + i + '" aria-label="mehr">+</button></div>' +
-        satzKnopf(ex.id, i, empty ? null : v, ghost, extra) + '</div>';
-    }
-    h += '</div>';
-    h += '<div style="display:flex;gap:8px"><button class="addset" data-act="addset" data-ex="' + ex.id + '">+ Satz</button>' +
-      (ex.warmup || doneN ? '' : '<button class="addset" data-act="skipwahl" data-ex="' + ex.id + '">Auslassen</button>') + '</div>';
-    if (!ex.warmup) {
-      h += '<div class="reserve"><div class="olabel">Reserve letzter Satz' +
-        (ex.rirZiel ? ' · Ziel ' + esc(ex.rirZiel) : ex.unit === "sec" ? ' · Sekunden' : ' · Wiederholungen') + '</div><div class="num">' +
-        (ex.unit === "sec" ? SIR_STUFEN : [0, 1, 2, 3, 4]).map(function (r) {
-          return '<button class="' + (e.rir === r ? "on" : "") + '" data-act="rir" data-ex="' + ex.id + '" data-r="' + r + '">' +
-            (ex.unit === "sec" ? (r >= 15 ? "mehr" : r + " s") : (r >= 4 ? "4+" : r)) + '</button>';
-        }).join("") + '</div>' +
-        (e.rir === 0 ? '<p class="ohint">0 = wirklich nichts mehr drin, nicht „fühlte sich hart an“.</p>' : '') + '</div>';
-    }
-    if (S.skipWahl === ex.id && !doneN) {
-      h += '<div class="tags" style="margin-top:10px">' + SKIP_GRUENDE.map(function (g) {
+  function buehneHTML(ex, v) {
+    var e = S.entries[ex.id], m = modus(ex), i = aktiverSatz(ex), ref = ' data-ex="' + ex.id + '" data-i="' + i + '"';
+    if (S.skipWahl === ex.id && !filledSets(e.sets).length) {
+      return '<p class="frage">Warum auslassen?</p><div class="tags">' + SKIP_GRUENDE.map(function (g) {
         return '<button class="tag" data-act="skip" data-ex="' + ex.id + '" data-v="' + esc(g) + '">' + esc(g) + '</button>';
       }).join("") + '</div>';
     }
-    h += '</div>';
-
-    if (!ex.warmup) {
-      var summary = [];
-      if (e.kg) summary.push("+" + e.kg + " kg");
-      if (e.rir == null && e.rpeAlt != null) summary.push("RPE " + e.rpeAlt);
-      if (e.pause && e.pause !== STANDARD_PAUSE) summary.push("Pause " + mmss(e.pause));
-      if (e.schmerz) summary.push("⚠ " + e.schmerz + "/10" + (e.ort ? " " + e.ort : ""));
-      h += '<button class="opts' + (e.schmerz ? " pain" : "") + '" data-act="opts" data-ex="' + ex.id + '"><span>' +
-        (summary.length ? esc(summary.join("  ·  ")) : "Ausführung, Supersatz, Pause, Schmerz") +
-        '</span><span style="color:#94a3b8">' + (S.openOpts[ex.id] ? "▲" : "▼") + '</span></button>';
-
-      if (S.openOpts[ex.id]) {
-        h += '<div class="optbody">';
-        // Ausfuehrung
-        if (ex.variants.length) {
-          h += '<div><div class="olabel">Ausführung</div><div class="tags">';
-          ex.variants.forEach(function (v) {
-            h += '<button class="tag' + (e.ausf === v ? " on" : "") + '" data-act="ausf" data-ex="' +
-              ex.id + '" data-v="' + esc(v) + '">' + esc(v) + '</button>';
-          });
-          h += '</div></div>';
-        }
-        if (m.geraet) {
-          h += '<div><div class="olabel">Gerät</div><div class="tags">';
-          m.geraet.forEach(function (v) {
-            h += '<button class="tag' + (e.geraet === v ? " on" : "") + '" data-act="geraet" data-ex="' +
-              ex.id + '" data-v="' + esc(v) + '">' + esc(v) + '</button>';
-          });
-          h += '</div></div>';
-        }
-        if (m.griff) {
-          h += '<div><div class="olabel">Griff</div><div class="tags">';
-          GRIFFE.forEach(function (v) {
-            h += '<button class="tag' + (e.griff === v ? " on" : "") + '" data-act="griff" data-ex="' +
-              ex.id + '" data-v="' + esc(v) + '">' + esc(v) + '</button>';
-          });
-          h += '</div></div>';
-        }
-        if (m.tiefe) {
-          h += '<div><div class="olabel">Tiefe (3 = unterste Stange)</div><div class="tags">' + [1, 2, 3].map(function (n) {
-            return '<button class="tag' + (e.tiefe === n ? " on" : "") + '" data-act="tiefe" data-ex="' + ex.id + '" data-n="' + n + '">' + n + '/3</button>';
-          }).join("") + '</div></div>';
-        }
-        h += '<div><div class="olabel">Supersatz mit</div><div class="tags">' +
-          [{ id: "ohne", name: "ohne" }].concat(day().ex.filter(function (x) { return x.id !== ex.id && !x.warmup; })).map(function (x) {
-            return '<button class="tag' + ((e.ss || "ohne") === x.id ? " on" : "") + '" data-act="ss" data-ex="' + ex.id + '" data-v="' + x.id + '">' +
-              esc(x.name.split(" (")[0]) + '</button>';
-          }).join("") + '</div></div>';
-        if (m.erh || m.band) {
-          h += '<div><div class="olabel">Erleichterung / Erschwerung</div><div class="tags">';
-          if (m.erh) {
-            [1, 2, 3].forEach(function (n) {
-              h += '<button class="tag' + (e.erh === n ? " on" : "") + '" data-act="erh" data-ex="' + ex.id +
-                '" data-n="' + n + '">Füße erhöht ' + n + '</button>';
-            });
-          }
-          if (m.band) {
-            h += '<button class="tag' + (e.band ? " on" : "") + '" data-act="band" data-ex="' + ex.id + '">mit Band</button>';
-          }
-          h += '</div></div>';
-        }
-        h += '<div class="fld"><label>Zusatzgewicht</label>' +
-          '<input type="number" inputmode="decimal" step="0.5" placeholder="0" value="' +
-          (e.kg == null ? "" : e.kg) + '" data-fld="kg" data-ex="' + ex.id + '"><span style="font-size:12px;color:#94a3b8">kg</span></div>';
-        // Pause
-        h += '<div><div class="olabel">Pause zwischen den Sätzen</div><div class="num">';
-        PAUSEN.forEach(function (p) {
-          h += '<button class="' + (e.pause === p ? "on" : "") + '" data-act="pause" data-ex="' + ex.id +
-            '" data-p="' + p + '">' + mmss(p) + '</button>';
-        });
-        h += '</div></div>';
-        // Schmerz
-        h += '<div><div class="olabel">Schmerz (nur wenn etwas zieht)</div><div class="num pain">';
-        for (var sc = 1; sc <= 10; sc++) {
-          h += '<button class="' + (e.schmerz === sc ? "on" : "") + '" data-act="schmerz" data-ex="' + ex.id +
-            '" data-n="' + sc + '">' + sc + '</button>';
-        }
-        h += '</div>';
-        if (e.schmerz) {
-          h += '<div class="tags" style="margin-top:8px">';
-          ORTE.forEach(function (o) {
-            h += '<button class="tag warn' + (e.ort === o ? " on" : "") + '" data-act="ort" data-ex="' + ex.id +
-              '" data-v="' + esc(o) + '">' + esc(o) + '</button>';
-          });
-          h += '</div>';
-        }
-        h += '</div>';
-        h += '<input type="text" placeholder="Anmerkung zur Übung (optional)" value="' + esc(e.variant) +
-          '" data-fld="variant" data-ex="' + ex.id + '">';
-        h += '</div>';
-      }
+    if (m === "pause") return ringHTML(ex, i, v);
+    if (m === "reserve") {
+      if (ex.warmup || (e.rir == null && e.rpeAlt != null)) return '<p class="frage">Alle Sätze eingetragen</p>' + (e.rpeAlt != null ? '<p class="label">RPE ' + e.rpeAlt + '</p>' : "");
+      var sek = ex.unit === "sec";
+      return '<p class="frage">' + (sek ? "Wie lange hättest du noch halten können?" : "Wie viele wären noch gegangen?") + '</p>' +
+        '<p class="label">beim letzten Satz' + (ex.rirZiel ? " · Ziel " + zielRes(ex) : "") + '</p>' +
+        '<div class="stufen' + (sek ? " sek" : "") + '">' + (sek ? SIR_STUFEN : [0, 1, 2, 3, 4]).map(function (r) {
+          return '<button class="' + (e.rir === r ? "on" : "") + '" data-act="rir" data-ex="' + ex.id + '" data-r="' + r + '">' + resWert(ex.unit, r) + '</button>';
+        }).join("") + '</div><p class="label">0 heißt: wirklich nichts mehr drin</p>';
     }
-    h += '</div>';
-    return h;
+    var g = vorwert(v.q, i), fest = e.sets[i] > 0 ? e.sets[i] : null, w = fest !== null ? fest : e.vor != null ? e.vor : g, c = vergleich(ex, w, g, v);
+    return '<p class="label' + (S.vorbei ? " gut" : "") + '">' + (S.vorbei ? "Pause vorbei · " : "") + 'Satz ' + (i + 1) + ' von ' + Math.max(ex.sets, e.sets.length) +
+      (ex.unit === "side" ? " · pro Bein" : "") + (ex.total ? " · noch " + Math.max(0, ex.total[0] - sum(e.sets)) + " s" : "") + '</p>' +
+      '<div class="wert"><button data-act="dec"' + ref + ' aria-label="weniger">' + ico("minus") + '</button>' +
+      '<span class="mitte"><input class="gross' + (w > 99 ? " lang" : "") + '" id="s_' + ex.id + '_' + i + '" type="number" inputmode="numeric" pattern="[0-9]*" min="1" step="1" enterkeyhint="done" placeholder="–" value="' +
+      (w == null ? "" : w) + '" data-fld="set"' + ref + ' aria-label="Satz ' + (i + 1) + '">' + (ex.unit === "sec" ? "<small>s</small>" : "") + '</span>' +
+      '<button data-act="inc"' + ref + ' aria-label="mehr">' + ico("plus") + '</button></div>' +
+      '<p class="verg' + c[0] + '" id="verg">' + c[1] + '</p>' +
+      (fest !== null ? '<div class="zwei"><button data-act="clr"' + ref + '>Satz leeren</button><button data-act="korrfertig" data-ex="' + ex.id + '">Übernehmen</button></div>'
+        : '<button class="los" data-act="take"' + ref + (w > 0 ? "" : " disabled") + '>' + ico("haken") + 'Geschafft</button>' +
+          (i >= ex.sets ? '<button class="ende" style="margin-top:4px" data-act="clr"' + ref + '>Satz entfernen</button>' : ""));
   }
 
-  /* Nach Tastatureingaben nur die betroffenen Anzeigen nachziehen —
-     ein kompletter Neuaufbau wuerde den Fokus aus dem Feld werfen. */
-  function syncCounters(exId) {
-    var d = day();
-    var ex = d.ex.filter(function (x) { return x.id === exId; })[0];
-    if (!ex) return;
-    var e = S.entries[exId];
-    if (!e) return;
+  var UMFANG = 2 * Math.PI * 95;
+  function ringHTML(ex, i, v) {
+    var t = S.timer, rest = Math.max(0, (t.end - Date.now()) / 1000), g = vorwert(v.q, i);
+    return '<div class="ring" id="timer"><b>' + mmss(Math.ceil(rest)) + '</b><svg viewBox="0 0 208 208" aria-hidden="true"><circle cx="104" cy="104" r="95"/>' +
+      '<circle class="lauf" cx="104" cy="104" r="95" stroke-dasharray="' + UMFANG + '" stroke-dashoffset="' + UMFANG * (1 - rest / t.total) + '"/></svg></div>' +
+      '<p class="naechst">Als Nächstes <b>Satz ' + (i + 1) + '</b>' + (g === null ? "" : ' · letztes Mal <b>' + g + einheit(ex) + '</b>') + '</p>' +
+      '<div class="zwei"><button data-act="timer-plus">+30 s</button><button data-act="timer-stop">Weiter</button></div>';
+  }
 
-    var badge = document.getElementById("cnt_" + exId);
-    if (badge) {
-      var isTotal = !!ex.total;
-      var cur = sum(e.sets);
-      var doneN = filledSets(e.sets).length;
-      badge.textContent = isTotal ? cur + " s" : doneN + "/" + ex.sets;
-      var full = isTotal ? cur >= ex.total[0] : doneN >= ex.sets;
-      var part = isTotal ? cur > 0 : doneN > 0;
-      badge.className = "count mono" + (full ? " full" : part ? " part" : "");
+  function karteHTML(ex) {
+    var e = S.entries[ex.id], v = vorlage(ex), n = filledSets(e.sets).length, gruppe = paar(ex);
+    var h = '<section class="offen' + (S.anim ? " rein" : "") + '" id="card_' + ex.id + '">';
+    if (gruppe.length > 1) {
+      h += '<div class="paar" aria-label="Supersatz">' + gruppe.map(function (x) {
+        return '<button class="' + (x === ex ? "on" : "") + '" data-act="open" data-ex="' + x.id + '">' + esc(titel(x.id, x.name, S.entries[x.id]).split(" (")[0]) + '</button>';
+      }).join("") + '</div>';
     }
+    var bes = e.v2 ? beschreibung(e) : e.variant || "";
+    h += '<div class="uekopf"><div><h2>' + esc(titel(ex.id, ex.name, e)) + '</h2><p>' + esc([
+      ex.total ? ex.total[0] + " s gesamt" : ex.min + "–" + ex.max + (ex.unit === "sec" ? " s" : ex.unit === "side" ? " pro Bein" : " Wdh."),
+      ex.rirZiel ? "Reserve " + zielRes(ex) : "", ex.warmup ? "Aufwärmen, locker" : "", bes].filter(Boolean).join(" · ")) + '</p></div>' +
+      (v.hist.length ? '<button class="rund" data-act="hist" data-ex="' + ex.id + '" aria-label="Frühere Einheiten" aria-expanded="' + !!S.openHist[ex.id] + '">' + ico("uhr") + '</button>' : "") + '</div>';
 
-    var hist = histByEx(S.editId)[exId] || [];
-    var key = variantKey(e);
-    var last = hist.filter(function (x) { return x.key === key; })[0] || hist[0] || null;
-    for (var i = 0; i < e.sets.length; i++) {
-      var inp = document.getElementById("s_" + exId + "_" + i);
-      if (!inp) continue;
-      var val = e.sets[i];
-      var ghost = vorwert(last, i);
-      var beat = val !== null && ghost !== null && val > ghost;
-      inp.className = "val mono" + (beat ? " beat" : "");
-      inp.parentNode.parentNode.lastElementChild.outerHTML = satzKnopf(exId, i, val, ghost, i >= ex.sets);
+    if (S.openHist[ex.id] && v.hist.length) {
+      var best = v.same.reduce(function (b, x) {
+        var w = ex.total ? sum(x.sets) : Math.max.apply(null, filledSets(x.sets));
+        return !b || w > b.w ? { w: w, date: x.date } : b; }, null);
+      h += '<div class="hist">' + (best && !ex.warmup ? '<div><span class="l">Bestwert · ' + fmt(best.date, true) + '</span><span class="r mono">' + best.w + einheit(ex) + '</span></div>' : "") +
+        v.hist.slice(0, 4).map(function (x) {
+          return '<div><span class="l">' + fmt(x.date, true) + (x.text ? " · " + esc(x.text) : "") + (x.schmerz ? " · Schmerz " + x.schmerz + "/10" : "") + '</span>' +
+            '<span class="r mono">' + esc(setsStr(x.sets, ex.unit)) + (x.kg ? " +" + x.kg : "") + '</span></div>';
+        }).join("") + '</div>';
     }
-
-    var btn = document.querySelector('[data-act="save"]');
-    if (btn) {
-      var filled = formFilled();
-      if (filled && !S.saving) {
-        btn.removeAttribute("disabled");
-        btn.textContent = S.editId ? "Änderungen speichern" : "Einheit speichern";
-      } else {
-        btn.setAttribute("disabled", "");
-        btn.textContent = S.saving ? "Speichert…" : "Noch kein Satz erfasst";
+    if (!n && !ex.warmup) {
+      // Schonvariante: beim letzten Mal an dieser Uebung Schmerz ueber 3/10
+      if (v.any && v.any.schmerz > 3) {
+        h += hinweis("warn", "warn", "Letztes Mal (" + fmt(v.any.date) + ".) Schmerz " + v.any.schmerz + "/10" + (v.any.ort ? ", " + v.any.ort : "") +
+          ". Leichtere Option wählen (Band, negativ, im Stütz) und einen Satz weniger.");
       }
+      var zehn = (ex.id === "pullup" || ex.id === "chinup") && v.last && filledSets(v.last.sets).length >= ex.sets &&
+        filledSets(v.last.sets).every(function (w) { return w >= 10; });
+      if (zehn) h += hinweis("hoch", "hoch", "10 in allen Sätzen. Jetzt 2,5–5 kg Zusatzgewicht und wieder bei 5 starten, aber nur ohne Beschwerden über 3/10.");
+      else if (obereGrenze(ex, v.last)) h += hinweis("hoch", "hoch", ex.total ? "Haltezeit erreicht. Jetzt längere Sätze statt mehr Sätze."
+        : "Oberes Ende in allen Sätzen erreicht. Jetzt schwerer: Ringe, Füße erhöht oder Zusatzgewicht.");
     }
+    if (ex.total) h += '<p class="hinweis">So viele Sätze wie nötig. Satz beenden, sobald die Linie bricht.</p>';
+    h += chipsHTML(ex, v) + '<div class="buehne">' + buehneHTML(ex, v) + '</div>';
+
+    var info = [];
+    if (e.kg) info.push("+" + e.kg + " kg");
+    if (e.pause && e.pause !== STANDARD_PAUSE) info.push("Pause " + mmss(e.pause));
+    if (e.schmerz) info.push("Schmerz " + e.schmerz + "/10" + (e.ort ? " " + e.ort : ""));
+    h += '<div class="fuss">' + (ex.warmup ? "<span></span>" : '<button class="' + (e.schmerz ? "pain" : "") + '" data-act="opts" data-ex="' + ex.id + '" aria-expanded="' + !!S.openOpts[ex.id] + '">' +
+      ico("regler") + '<span>' + (info.length ? esc(info.join(" · ")) : "Ausführung &amp; mehr") + '</span></button>') +
+      (!hatOffeneSaetze(ex) || S.editId && n ? "" : '<button data-act="' + (n ? "ende" : "skipwahl") + '" data-ex="' + ex.id + '">' + (n ? "Übung beenden" : S.skipWahl === ex.id ? "Doch machen" : "Auslassen") + '</button>') + '</div>';
+    if (!ex.warmup && S.openOpts[ex.id]) h += optionenHTML(ex, e);
+    return h + '</section>';
+  }
+
+  /* Unten fest: Leiste, wenn der Ring nicht zu sehen ist, sonst Speichern, wenn alles fertig ist */
+  function untenHTML() {
+    var ex = S.openEx ? exVon(S.openEx) : null;
+    if (S.timer && !(ex && modus(ex) === "pause" && S.skipWahl !== ex.id)) {
+      return '<div class="unten"><div class="mini" id="timer"><b>' + mmss(Math.ceil((S.timer.end - Date.now()) / 1000)) + '</b><span>Pause</span><button data-act="timer-stop">Beenden</button></div></div>';
+    }
+    return formFilled() && (S.editId || day().ex.every(istFertig)) ? '<div class="unten"><button class="los" data-act="save"' + (S.saving ? " disabled" : "") + '>' +
+      (S.saving ? "Speichert…" : S.editId ? "Änderungen speichern" : "Training speichern") + '</button></div>' : "";
+  }
+
+  /* Nur Zahl, Vergleich, Chip und Knopf nachziehen: haelt Tastatur und Fokus */
+  function wertZeigen(ex, i, w, getippt) {
+    var f = document.getElementById("s_" + ex.id + "_" + i), z = document.getElementById("verg"), v = vorlage(ex);
+    var c = vergleich(ex, w, vorwert(v.q, i), v), k = document.querySelector('.los[data-act="take"]');
+    if (!f) return;
+    if (!getippt) { f.value = w == null ? "" : w; f.classList.remove("puls"); void f.offsetWidth; f.classList.add("puls"); }
+    f.classList.toggle("lang", w > 99);
+    z.className = "verg" + c[0]; z.innerHTML = c[1];
+    if (k) k.disabled = !(w > 0);
+    var chip = document.querySelector('.chip[data-i="' + i + '"]');
+    if (S.entries[ex.id].sets[i] > 0 && chip) chip.textContent = S.entries[ex.id].sets[i];
+  }
+
+  function optionenHTML(ex, e) {
+    var m = meta(ex), h = '<div class="optbody">';
+    // Ausfuehrung
+    if (ex.variants.length) {
+      h += '<div><div class="olabel">Ausführung</div><div class="tags">';
+      ex.variants.forEach(function (v) {
+        h += '<button class="tag' + (e.ausf === v ? " on" : "") + '" data-act="ausf" data-ex="' +
+          ex.id + '" data-v="' + esc(v) + '">' + esc(v) + '</button>';
+      });
+      h += '</div></div>';
+    }
+    if (m.geraet) {
+      h += '<div><div class="olabel">Gerät</div><div class="tags">';
+      m.geraet.forEach(function (v) {
+        h += '<button class="tag' + (e.geraet === v ? " on" : "") + '" data-act="geraet" data-ex="' +
+          ex.id + '" data-v="' + esc(v) + '">' + esc(v) + '</button>';
+      });
+      h += '</div></div>';
+    }
+    if (m.griff) {
+      h += '<div><div class="olabel">Griff</div><div class="tags">';
+      GRIFFE.forEach(function (v) {
+        h += '<button class="tag' + (e.griff === v ? " on" : "") + '" data-act="griff" data-ex="' +
+          ex.id + '" data-v="' + esc(v) + '">' + esc(v) + '</button>';
+      });
+      h += '</div></div>';
+    }
+    if (m.tiefe) {
+      h += '<div><div class="olabel">Tiefe (3 = unterste Stange)</div><div class="tags">' + [1, 2, 3].map(function (n) {
+        return '<button class="tag' + (e.tiefe === n ? " on" : "") + '" data-act="tiefe" data-ex="' + ex.id + '" data-n="' + n + '">' + n + '/3</button>';
+      }).join("") + '</div></div>';
+    }
+    h += '<div><div class="olabel">Supersatz mit</div><div class="tags">' +
+      [{ id: "ohne", name: "ohne" }].concat(day().ex.filter(function (x) { return x.id !== ex.id && !x.warmup; })).map(function (x) {
+        return '<button class="tag' + ((e.ss || "ohne") === x.id ? " on" : "") + '" data-act="ss" data-ex="' + ex.id + '" data-v="' + x.id + '">' +
+          esc(x.name.split(" (")[0]) + '</button>';
+      }).join("") + '</div></div>';
+    if (m.erh || m.band) {
+      h += '<div><div class="olabel">Erleichterung / Erschwerung</div><div class="tags">';
+      if (m.erh) {
+        [1, 2, 3].forEach(function (n) {
+          h += '<button class="tag' + (e.erh === n ? " on" : "") + '" data-act="erh" data-ex="' + ex.id +
+            '" data-n="' + n + '">Füße erhöht ' + n + '</button>';
+        });
+      }
+      if (m.band) {
+        h += '<button class="tag' + (e.band ? " on" : "") + '" data-act="band" data-ex="' + ex.id + '">mit Band</button>';
+      }
+      h += '</div></div>';
+    }
+    h += '<div class="fld"><label>Zusatzgewicht</label>' +
+      '<input type="number" inputmode="decimal" step="0.5" placeholder="0" value="' +
+      (e.kg == null ? "" : e.kg) + '" data-fld="kg" data-ex="' + ex.id + '"><span style="font-size:12px;color:var(--mute)">kg</span></div>';
+    // Pause
+    h += '<div><div class="olabel">Pause zwischen den Sätzen</div><div class="num">';
+    PAUSEN.forEach(function (p) {
+      h += '<button class="' + (e.pause === p ? "on" : "") + '" data-act="pause" data-ex="' + ex.id +
+        '" data-p="' + p + '">' + mmss(p) + '</button>';
+    });
+    h += '</div></div>';
+    // Schmerz
+    h += '<div><div class="olabel">Schmerz (nur wenn etwas zieht)</div><div class="num pain">';
+    for (var sc = 1; sc <= 10; sc++) {
+      h += '<button class="' + (e.schmerz === sc ? "on" : "") + '" data-act="schmerz" data-ex="' + ex.id +
+        '" data-n="' + sc + '">' + sc + '</button>';
+    }
+    h += '</div>';
+    if (e.schmerz) {
+      h += '<div class="tags" style="margin-top:8px">';
+      ORTE.forEach(function (o) {
+        h += '<button class="tag warn' + (e.ort === o ? " on" : "") + '" data-act="ort" data-ex="' + ex.id +
+          '" data-v="' + esc(o) + '">' + esc(o) + '</button>';
+      });
+      h += '</div>';
+    }
+    h += '</div>';
+    h += '<input type="text" placeholder="Anmerkung zur Übung (optional)" value="' + esc(e.variant) +
+      '" data-fld="variant" data-ex="' + ex.id + '">';
+    return h + '</div>';
   }
 
   /* Nach dem Speichern: was war besser als beim letzten Mal in gleicher Ausfuehrung */
+  function funkeHTML(k) {
+    if (k.length < 2) return '<svg class="funke"></svg>';
+    var lo = Math.min.apply(null, k), hi = Math.max.apply(null, k), d = hi - lo || 1;
+    var p = k.map(function (v, i) { return [(i / (k.length - 1) * 60 + 2).toFixed(1), (21 - (v - lo) / d * 18).toFixed(1)]; }), z = p[p.length - 1];
+    return '<svg class="funke" viewBox="0 0 64 24" aria-hidden="true"><polyline points="' + p.join(" ") + '" fill="none" stroke="#8E8E8E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<circle cx="' + z[0] + '" cy="' + z[1] + '" r="3.5" fill="#D97757"/></svg>';
+  }
   function fertigHTML() {
     var s = S.data.sessions.filter(function (x) { return x.id === S.fertigId; })[0];
     if (!s) return "";
-    var hist = histByEx(s.id);
-    var h = '<div class="card"><div class="pad"><p style="font-size:18px;font-weight:700;margin:0">' + esc(s.dayName) +
-      ' gespeichert</p><p class="hint" style="margin:2px 0 10px">' + fmt(s.date, true) + '</p>';
-    s.exercises.forEach(function (e) {
-      var f = filledSets(e.sets), info = "";
+    var hist = histByEx(s.id, true), bestN = 0, saetze = 0;
+    var zeilen = s.exercises.map(function (e) {
+      var f = filledSets(e.sets), info = "", kurve = [];
+      saetze += f.length;
       if (f.length) {
         var same = (hist[e.id] || []).filter(function (x) { return x.date <= s.date && x.key === variantKey(e); });
         var best = same.reduce(function (m, x) { return Math.max(m, Math.max.apply(null, filledSets(x.sets))); }, 0);
         var diff = same.length ? sum(e.sets) - sum(same[0].sets) : 0;
-        info = !same.length ? "neue Ausführung" : Math.max.apply(null, f) > best ? "neuer Bestwert" :
-          diff === 0 ? "wie letztes Mal" : (diff > 0 ? "+" : "−") + Math.abs(diff) + (e.unit === "sec" ? " s" : "") + " gesamt";
+        info = !same.length ? "neu" : Math.max.apply(null, f) > best ? "Bestwert" :
+          diff === 0 ? "gleich" : (diff > 0 ? "+" : "−") + Math.abs(diff) + (e.unit === "sec" ? " s" : " Wdh.");
+        if (info === "Bestwert") bestN++;
+        kurve = same.slice(0, 7).reverse().map(function (x) { return sum(x.sets) / filledSets(x.sets).length; }).concat([sum(e.sets) / f.length]);
       }
-      h += '<div class="sess" style="padding:7px 0;font-size:14px"><span class="n">' + esc(titel(e.id, e.name, e)) + '</span><span class="mono" style="text-align:right">' +
-        (f.length ? setsStr(e.sets, e.unit) : "ausgelassen") +
-        (info ? '<span style="display:block;font-size:12px;color:' + (info === "neuer Bestwert" ? "var(--lime)" : "var(--dim)") + '">' + info + '</span>' : "") + '</span></div>';
-    });
-    return h + '<button class="big" data-act="share">An Dateien senden</button>' +
-      '<button class="addset" data-act="fertig">Fertig</button></div></div>';
+      return '<div class="erg"><span><span class="zt">' + esc(titel(e.id, e.name, e)) + '</span><span class="zs">' +
+        (f.length ? setsLang(e.sets, e.unit) : "ausgelassen") + '</span></span>' + funkeHTML(kurve) +
+        '<span class="neu' + (info === "Bestwert" ? " best" : "") + '">' + info + '</span></div>';
+    }).join("");
+    return '<div class="fazit" style="padding-top:0"><div class="haken">' + ico("haken", "zieh") + '</div><h1>' +
+      (bestN ? bestN + (bestN > 1 ? " neue Bestwerte" : " neuer Bestwert") : "Training geschafft") + '</h1>' +
+      '<p>' + esc(s.dayName) + ' gespeichert · ' + saetze + ' Sätze</p></div>' + zeilen +
+      '<button class="los" style="margin-top:24px" data-act="share">An Dateien senden</button><button class="ende" data-act="fertig">Fertig</button>';
   }
 
   /* Fortschritt je Uebung: Schnitt je Satz, damit unterschiedliche Satzzahlen
@@ -1389,9 +1454,9 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
       var f = filledSets(x.sets);
       return { x: x, t: Date.parse(x.date), y: sum(x.sets) / f.length, voll: x.key === key };
     });
-    var h = '<div class="card"><div class="pad"><select data-fld="vex" aria-label="Übung">' + ids.map(function (id) {
+    var h = '<div class="card"><div class="pad"><div class="auswahl"><select data-fld="vex" aria-label="Übung">' + ids.map(function (id) {
       return '<option value="' + id + '"' + (id === wahl ? " selected" : "") + '>' + esc(namen[id]) + '</option>';
-    }).join("") + '</select>';
+    }).join("") + '</select>' + ico("ab") + '</div>';
     var W = 330, H = 160, L = 26, R = 10, O = 12, U = 24;
     var ys = pkt.map(function (q) { return q.y; });
     var lo = Math.floor(Math.min.apply(null, ys)), hi = Math.ceil(Math.max.apply(null, ys));
@@ -1406,14 +1471,18 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
       h += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="rgba(255,255,255,.08)"/>' +
         '<text x="' + (L - 6) + '" y="' + (Y(v) + 4) + '" text-anchor="end">' + v + '</text>';
     });
+    var voll = pkt.filter(function (q) { return q.voll; });
+    h += '<defs><linearGradient id="flaeche" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D97757" stop-opacity=".25"/><stop offset="1" stop-color="#D97757" stop-opacity="0"/></linearGradient></defs>' +
+      '<polygon fill="url(#flaeche)" points="' + X(voll[0].t).toFixed(1) + "," + Y(lo) + " " +
+      voll.map(function (q) { return X(q.t).toFixed(1) + "," + Y(q.y).toFixed(1); }).join(" ") + " " + X(voll[voll.length - 1].t).toFixed(1) + "," + Y(lo) + '"/>';
     h += '<polyline fill="none" stroke="#D97757" stroke-width="2" stroke-linejoin="round" points="' +
-      pkt.filter(function (q) { return q.voll; }).map(function (q) { return X(q.t).toFixed(1) + "," + Y(q.y).toFixed(1); }).join(" ") + '"/>';
+      voll.map(function (q) { return X(q.t).toFixed(1) + "," + Y(q.y).toFixed(1); }).join(" ") + '"/>';
     var akt = pkt[S.punkt] ? S.punkt : pkt.length - 1;
     pkt.forEach(function (q, i) {
       var c = 'cx="' + X(q.t).toFixed(1) + '" cy="' + Y(q.y).toFixed(1) + '"';
       h += '<circle ' + c + ' r="' + (i === akt ? 6 : 4) + '" stroke-width="2" ' +
-        (q.voll ? 'fill="#D97757" stroke="' + (i === akt ? "#F2F2F2" : "#141414") + '"'
-                : 'fill="#141414" stroke="' + (i === akt ? "#F2F2F2" : "#8A8A8A") + '"') + '/>' +
+        (q.voll ? 'fill="#D97757" stroke="' + (i === akt ? "#F2F2F2" : "#161616") + '"'
+                : 'fill="#161616" stroke="' + (i === akt ? "#F2F2F2" : "#8A8A8A") + '"') + '/>' +
         '<circle ' + c + ' r="13" fill="transparent" data-act="punkt" data-i="' + i + '"/>';
     });
     h += '<text x="' + L + '" y="' + (H - 4) + '">' + fmt(pkt[0].x.date, true) + '</text>';
@@ -1427,7 +1496,7 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
     h += '<p class="meta">Bester Satz in aktueller Ausführung: <b style="color:var(--text)">' + best + sek + '</b></p><div style="margin-top:8px">';
     neu.slice(0, 8).forEach(function (x) {
       h += '<div class="sess"><span class="n">' + fmt(x.date, true) + (x.text ? " · " + esc(x.text) : "") + '</span><span class="mono">' +
-        setsStr(x.sets, x.unit) + (x.kg ? " +" + x.kg + " kg" : "") + (x.v2 && x.rir != null ? ' <span style="color:#94a3b8">' + esc(reserveText(x.unit, x.rir)) + '</span>' : "") + '</span></div>';
+        setsStr(x.sets, x.unit) + (x.kg ? " +" + x.kg + " kg" : "") + (x.v2 && x.rir != null ? ' <span style="color:var(--mute)">' + esc(reserveText(x.unit, x.rir)) + '</span>' : "") + '</span></div>';
     });
     return h + '</div></div></div>';
   }
@@ -1435,70 +1504,42 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
   function render() {
     var root = document.getElementById("root");
     if (S.loading) {
-      root.innerHTML = '<div style="padding:60px 0;text-align:center;color:#94a3b8;font-size:14px">Log wird geladen…</div>';
+      root.innerHTML = '<div style="padding:60px 0;text-align:center;color:var(--mute);font-size:14px">Log wird geladen…</div>';
       return;
     }
 
     // Status nur zeigen, wenn etwas nicht stimmt
     var stat = S.storageOk === false ? '<span class="stat bad">nicht gesichert</span>'
       : S.storageOk !== true && S.data && S.data.sessions.length ? '<span class="stat warn">unbestätigt</span>' : '';
-    var h = '<div class="hdr"><div class="row">';
-    Object.keys(PLANS).forEach(function (id) {
-      if (PLANS[id].versteckt && S.planId !== id) return;
-      h += '<button class="chip-d' + (S.planId === id ? " on" : "") + '" data-act="plan" data-p="' + id + '">' +
-        PLANS[id].label + '</button>';
-    });
-    h += stat;
-    h += '<span style="flex:1"></span><button class="chip-d" data-act="view">' +
-      (S.view === "log" ? "Verlauf" : "Zurück") + '</button></div>';
-
-    if (S.view === "log") {
-      var dran = rotationIdx();
-      h += '<div class="days">';
-      plan().days.forEach(function (d, i) {
-        h += '<button class="day' + (S.dayIdx === i ? " on" : "") + '" data-act="day" data-i="' + i + '">' +
-          esc(d.id + " " + d.name) + (i === dran ? '<span class="dran">dran</span>' : '') + '</button>';
-      });
-      h += '</div>';
-    }
-    h += '</div>';
+    var h = kopfHTML();
+    if (stat) h += '<div class="rand">' + stat + '</div>';
 
     if (S.err) {
       h += '<div class="err">' + esc(S.err) +
         '<button class="tag" style="margin-top:8px;display:block" data-act="retry">Erneut sichern</button></div>';
     }
 
-    h += '<main>';
+    h += '<main' + (S.view === "history" ? ' class="sp"' : '') + '>';
 
     if (S.view === "log") {
       var dsel = formTag();
-      var isToday = dsel === todayISO();
       if (S.editId) {
-        h += '<div class="editbox"><b>Du bearbeitest die gespeicherte Einheit vom ' + fmt(dsel, true) +
+        h += '<div class="editbox rand"><b>Du bearbeitest die gespeicherte Einheit vom ' + fmt(dsel, true) +
           '.</b> Speichern ersetzt sie — es entsteht keine zweite.' +
           (planfremd().length ? '<br>Bleibt unverändert erhalten: ' + esc(planfremd().map(function (e) {
             return e.name + " " + setsStr(e.sets, e.unit); }).join(", ")) : '') + '</div>';
       }
-      h += '<div class="card"><div class="simple"><span>Datum' +
-        (isToday ? '' : '<span style="display:block;font-size:12px;color:#ff9a66">Nachtrag</span>') +
-        '</span><input type="date" value="' + dsel + '" max="' + todayISO() +
-        '" data-fld="date"' + (isToday ? '' : ' style="border-color:#ff6a28"') + '></div></div>';
-
-      h += '<div class="card energie"><div class="simple"><span>Frische' + (isToday ? ' heute' : '') + '</span><div class="num">';
-      [1, 2, 3, 4, 5].forEach(function (n) {
-        h += '<button class="' + (S.energy === n ? "on" : "") + '" data-act="energy" data-n="' + n + '">' + n + '</button>';
-      });
-      h += '</div></div></div>';
-
-      var hist = histByEx(S.editId);
-      if (S.planId !== "b") {
-        h += '<p class="hint" style="margin:0 2px">Aufwärmen vor Ort (Scapula Pull-ups, Support Hold), dann ' +
-          '2 leichte Sätze der ersten Kraftübung — wird nicht erfasst.</p>';
+      if (S.planId !== "b" && !formFilled()) {
+        h += '<p class="aufw">Erst aufwärmen: Scapula Pull-ups, Support Hold, dann 2 leichte Sätze der ersten Kraftübung.</p>';
       }
-      day().ex.forEach(function (ex) { h += exerciseCard(ex, hist[ex.id] || []); });
+      var offen = offeneUebung() ? exVon(S.openEx) : null, gruppe = offen && !S.entries[offen.id].skip ? paar(offen) : [], gezeigt = false;
+      day().ex.forEach(function (ex, i) {
+        if (gruppe.indexOf(ex) < 0) { h += zeileHTML(ex, i + 1); return; }
+        if (!gezeigt) { h += karteHTML(offen); gezeigt = true; }       // Supersatz: eine Karte fuer beide
+      });
 
-      h += '<details class="card"' + (S.issues.length ? " open" : "") + '><summary><span>Sonstige Beschwerden</span><span class="mono">▾</span></summary>' +
-        '<div class="pad" style="padding-top:0"><p class="ohint" style="margin:0 0 10px">Schmerz bei einer Übung besser direkt dort eintragen</p><div class="tags">';
+      h += '<details class="flach"' + (S.issues.length ? " open" : "") + '><summary><span>Sonstige Beschwerden</span>' + ico("ab") + '</summary>' +
+        '<div class="pad"><p class="ohint" style="margin:0 0 10px">Schmerz bei einer Übung besser direkt dort eintragen</p><div class="tags">';
       PARTS.forEach(function (p) {
         h += '<button class="tag warn' + (S.issues.indexOf(p) >= 0 ? " on" : "") + '" data-act="issue" data-p="' +
           esc(p) + '">' + esc(p) + '</button>';
@@ -1510,7 +1551,12 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
       }
       h += '</div></details>';
 
-      h += '<textarea rows="2" placeholder="Notiz zur Einheit" data-fld="note">' + esc(S.note) + '</textarea>';
+      h += '<textarea class="notiz" rows="2" placeholder="Notiz zur Einheit" data-fld="note">' + esc(S.note) + '</textarea>';
+      var unten = untenHTML();
+      if (formFilled() && unten.indexOf('data-act="save"') < 0) {
+        h += '<button class="ende" data-act="save">' + (S.editId ? "Änderungen speichern" : "Training vorzeitig speichern") + '</button>';
+      }
+      h += unten;
     } else if (S.view === "fertig") {
       h += fertigHTML();
     } else {
@@ -1518,7 +1564,7 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
       try { lastExp = window.localStorage.getItem(EXPORT_KEY); } catch (e) { lastExp = null; }
       h += '<div class="card"><div class="pad">' +
         '<p style="font-size:14px;font-weight:600;margin:0">Export an den Coach</p>' +
-        '<p style="font-size:12px;color:#64748b;margin:4px 0 0;line-height:1.45">Im Menü „In Dateien sichern“ wählen, dann ' +
+        '<p style="font-size:12px;color:var(--mute);margin:4px 0 0;line-height:1.45">Im Menü „In Dateien sichern“ wählen, dann ' +
         '<b>iCloud Drive → Garmin → Logbuch</b>. iOS merkt sich den Ordner. Der Mac übernimmt die Datei beim nächsten Sync.' +
         (lastExp ? '<br>Zuletzt gesendet: ' + fmt(lastExp, true) : '') + '</p>' +
         '<button class="big" data-act="share">An Dateien senden</button></div></div>';
@@ -1533,22 +1579,22 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
         var alleS = sortedSessions(), max = S.mehr || 10;
         if (S.vtab === "uebungen") h += verlaufHTML();
         else alleS.slice(0, max).forEach(function (s) {
-          h += '<details class="card"><summary><span>' + esc(s.dayId + " " + s.dayName) + '</span><span class="mono">' +
-            fmt(s.date, true) + ' ▾</span></summary><div class="pad" style="padding-top:0"><div>';
+          h += '<details class="flach"><summary><span>' + esc(s.dayId + " " + s.dayName) + '</span><span class="mono">' +
+            fmt(s.date, true) + ico("ab") + '</span></summary><div class="pad"><div>';
           s.exercises.forEach(function (e) {
             var t = e.v2 ? beschreibung(e) : e.variant;
             var r = e.v2 ? reserveText(e.unit, e.rir) : (e.rpe ? "RPE " + e.rpe : "");
             h += '<div class="sess"><span class="n' + (e.warmup ? " warm" : "") + '">' + esc(e.name) +
-              (t ? ' <span style="color:#94a3b8">· ' + esc(t) + '</span>' : "") + '</span>' +
+              (t ? ' <span style="color:var(--mute)">· ' + esc(t) + '</span>' : "") + '</span>' +
               '<span class="mono">' + esc(setsStr(e.sets, e.unit)) + (e.kg ? " +" + e.kg : "") +
-              (r ? ' <span style="color:#94a3b8">' + esc(r) + '</span>' : "") +
-              (e.schmerz ? ' <span style="color:#b45309">⚠' + e.schmerz + '</span>' : "") + '</span></div>';
+              (r ? ' <span style="color:var(--mute)">' + esc(r) + '</span>' : "") +
+              (e.schmerz ? ' <span style="color:var(--amber)">Schmerz ' + e.schmerz + '</span>' : "") + '</span></div>';
           });
           h += '</div>';
           if (s.energy || s.issues || s.note) {
             var m = [];
             if (s.energy) m.push("Frische " + s.energy + "/5");
-            if (s.issues) m.push("⚠ " + s.issues.parts.join(", ") + " " + (s.issues.note || ""));
+            if (s.issues) m.push("Beschwerden: " + s.issues.parts.join(", ") + " " + (s.issues.note || ""));
             if (s.note) m.push(s.note);
             h += '<p class="meta">' + esc(m.join("  ·  ")) + '</p>';
           }
@@ -1561,15 +1607,15 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
       }
 
       var lw = S.data.weights[S.data.weights.length - 1];
-      h += '<div class="card"><div class="simple"><span style="flex:1">Körpergewicht <span style="color:#94a3b8">(optional)</span>' +
-        '<span style="display:block;font-size:11px;color:#94a3b8">Die Garmin-Waage liefert es ohnehin' +
+      h += '<div class="card"><div class="simple"><span style="flex:1">Körpergewicht <span style="color:var(--mute)">(optional)</span>' +
+        '<span style="display:block;font-size:11px;color:var(--mute)">Die Garmin-Waage liefert es ohnehin' +
         (lw ? ' · zuletzt hier ' + lw.kg + ' kg, ' + fmt(lw.date, true) : '') + '</span></span>' +
         '<input type="number" inputmode="decimal" step="0.1" placeholder="kg" value="' + esc(S.bw) +
         '" data-fld="bw"><button class="tag" data-act="bw"' + (S.bw ? "" : " disabled") + '>Sichern</button></div></div>';
 
       h += '<div class="card exp"><div class="pad">' +
         '<p style="font-size:14px;font-weight:600;margin:0">Sicherung</p>' +
-        '<p style="font-size:12px;color:#64748b;margin:2px 0 8px">' +
+        '<p style="font-size:12px;color:var(--mute);margin:2px 0 8px">' +
         'Umzug auf ein anderes Gerät oder eine andere Adresse: hier kopieren, dort einfügen. ' +
         'Der Browser-Speicher wandert nicht von selbst mit.</p>' +
         '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">' +
@@ -1579,7 +1625,7 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
         '<textarea rows="3" readonly id="bak-out" data-act="selectall">' + esc(JSON.stringify(S.data)) +
         '</textarea>' +
         '<p style="font-size:14px;font-weight:600;margin:14px 0 0">Sicherung einlesen</p>' +
-        '<p style="font-size:12px;color:#64748b;margin:2px 0 6px">' +
+        '<p style="font-size:12px;color:var(--mute);margin:2px 0 6px">' +
         'Kopierten Text hier einfügen und übernehmen. Vorhandene Einheiten bleiben erhalten.</p>' +
         '<textarea rows="3" id="bak-in" style="font-size:16px" placeholder="Sicherung hier einfügen"></textarea>' +
         '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">' +
@@ -1590,21 +1636,14 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
 
     h += '</main>';
 
-    if (S.view === "log") {
-      var filled = formFilled();
-      h += '<div class="savebar"><div class="inner">' + timerHTML() +
-        '<button class="save" data-act="save"' + (filled && !S.saving ? "" : " disabled") + '>' +
-        (S.saving ? "Speichert…" : filled ? (S.editId ? "Änderungen speichern" : "Einheit speichern")
-                                          : "Noch kein Satz erfasst") +
-        '</button></div></div>';
-    }
-
     root.innerHTML = h;
     if (S.scrollZu) {
       var ziel = document.getElementById("card_" + S.scrollZu);
       S.scrollZu = null;
       if (ziel) ziel.scrollIntoView({ block: "start" });
     }
+    S.anim = false;
+    S.offenZeichnen = false;
   }
 
   /* ------------------------ Events ------------------------ */
@@ -1623,25 +1662,28 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
     if (!t) return;
     var a = t.dataset.act, ex = t.dataset.ex, e = ex ? S.entries[ex] : null;
     if (a !== "save") S.confirmSave = false;
-    var exD = e ? day().ex.filter(function (x) { return x.id === ex; })[0] : null;
-    var warFertig = exD ? istFertig(exD) : false;
+    var exD = e ? exVon(ex) : null;
+    if (a !== "inc" && a !== "dec") S.vorbei = false;
 
     if (a === "plan") {
       if (S.view === "fertig") S.view = "log";
       if (S.planId === t.dataset.p || !wechselErlaubt("plan" + t.dataset.p)) return;
-      S.planId = t.dataset.p; S.dayIdx = rotationIdx(); S.date = null; clearDraft(); loadExistingOrBlank();
+      S.planId = t.dataset.p; S.dayIdx = rotationIdx(); S.date = null; clearDraft(); loadExistingOrBlank(); S.wahl = false;
     }
+    else if (a === "wahl") { S.wahl = !S.wahl; }
     else if (a === "day") {
       var ni = +t.dataset.i;
-      if (S.dayIdx === ni || !wechselErlaubt("day" + ni)) return;
-      S.dayIdx = ni; clearDraft(); loadExistingOrBlank();
+      if (S.dayIdx === ni) { S.wahl = false; render(); return; }
+      if ( !wechselErlaubt("day" + ni)) return;
+      S.dayIdx = ni; clearDraft(); loadExistingOrBlank(); S.wahl = false;
     }
     else if (a === "view") { S.view = S.view === "log" ? "history" : "log"; window.scrollTo(0, 0); }
     else if (a === "energy") { var n = +t.dataset.n; S.energy = S.energy === n ? null : n; markDirty(); }
     else if (a === "issue") { var p = t.dataset.p; var k = S.issues.indexOf(p);
       if (k >= 0) S.issues.splice(k, 1); else S.issues.push(p); markDirty(); }
     else if (a === "open") {
-      if (istOffen(ex)) S.openEx = ""; else { S.openEx = ex; S.scrollZu = ex; }
+      if (!t.closest(".paar")) { S.scrollZu = ex; S.anim = true; }
+      S.openEx = ex; S.satz = null; S.skipWahl = null;
     }
     else if (a === "vtab") { S.vtab = t.dataset.v; }
     else if (a === "mehr") { S.mehr = (S.mehr || 10) + 20; }
@@ -1656,41 +1698,39 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
     else if (a === "ss") { setzeSS(S.entries, ex, t.dataset.v); e.v2 = true; markDirty(); }
     else if (a === "fertig") { S.view = "log"; window.scrollTo(0, 0); }
     else if (a === "band") { e.band = !e.band; e.v2 = true; markDirty(); }
-    else if (a === "rir") { var r = +t.dataset.r; e.rir = e.rir === r ? null : r; e.v2 = true; markDirty(); weiter(ex, warFertig); }
+    else if (a === "rir") { var r = +t.dataset.r; e.rir = e.rir === r ? null : r; e.v2 = true; markDirty(); if (e.rir != null) naechste(exD); }
     else if (a === "pause") { e.pause = +t.dataset.p; markDirty(); }
     else if (a === "schmerz") { var sn = +t.dataset.n; e.schmerz = e.schmerz === sn ? null : sn;
       if (!e.schmerz) e.ort = ""; e.v2 = true; markDirty(); }
     else if (a === "ort") { e.ort = e.ort === t.dataset.v ? "" : t.dataset.v; markDirty(); }
-    else if (a === "addset") { e.sets.push(null); markDirty(); }
+    else if (a === "addset") { e.sets.push(null); e.ende = false; e.rir = null; S.satz = null; S.skipWahl = null; markDirty(); }
+    else if (a === "chip") { var ci = +t.dataset.i; S.skipWahl = null; S.satz = S.satz === ci || (!S.timer && ci === aktiverSatz(exD)) ? null : ci; }
+    else if (a === "korrfertig") { S.satz = null; }
+    else if (a === "ende") { e.ende = true; e.vor = null; S.satz = null; markDirty(); }
     else if (a === "skipwahl") { S.skipWahl = S.skipWahl === ex ? null : ex; }
-    else if (a === "skip") { e.skip = t.dataset.v; e.sets = e.sets.map(function () { return null; }); S.skipWahl = null; markDirty();
-      if (e.skip) weiter(ex, warFertig); else { S.openEx = ex; S.scrollZu = ex; } }
-    else if (a === "timer-stop") { S.timer = null; updateTimer(); return; }
-    else if (a === "timer-plus") { if (S.timer) { S.timer.end += 30000; S.timer.total += 30; } updateTimer(); return; }
-    else if (a === "inc" || a === "dec" || a === "clr" || a === "take") {
-      var i = +t.dataset.i;
-      var exDef = day().ex.filter(function (x) { return x.id === ex; })[0];
-      var step = 1;
-      if (a === "clr") {
-        if (e.sets[i] === null && i >= exDef.sets) { e.sets.splice(i, 1); markDirty(); render(); return; }
-        e.sets[i] = null;
-      } else {
-        var war = e.sets[i];
-        var hist2 = histByEx(S.editId)[ex] || [];
-        var key2 = variantKey(e);
-        var l2 = hist2.filter(function (x) { return x.key === key2; })[0] || hist2[0];
-        var ghost2 = vorwert(l2, i) || 0;
-        var base = war == null ? ghost2 : war;
-        e.sets[i] = a === "take" ? base : a === "inc" ? base + step : Math.max(0, base - step);
-        if (war == null && e.sets[i] > 0 && !exDef.warmup) startPause(ex);
-      }
-      markDirty();
-      var fld = document.getElementById("s_" + ex + "_" + i);
-      if (fld && !weiter(ex, warFertig)) {
-        fld.value = e.sets[i] === null ? "" : e.sets[i];
-        syncCounters(ex);
-        return; // ohne Neuaufbau, damit die Tastatur nicht springt
-      }
+    else if (a === "skip") { e.skip = t.dataset.v; e.sets = e.sets.map(function () { return null; }); e.vor = null; e.ende = false; S.skipWahl = null; markDirty();
+      if (e.skip) naechste(exD); else { S.openEx = ex; S.scrollZu = ex; } }
+    else if (a === "timer-stop") { S.timer = null; }
+    else if (a === "timer-plus") { if (S.timer) { S.timer.end += 30000; S.timer.total += 30; } }
+    else if (a === "inc" || a === "dec") {
+      // Stellt nur ein. Eingetragen wird mit "Geschafft"; ein bestaetigter Satz aendert sich direkt.
+      var i = +t.dataset.i, fest = e.sets[i] > 0;
+      var alt = fest ? e.sets[i] : e.vor != null ? e.vor : vorwert(vorlage(exD).q, i);
+      var neu = alt === null ? exD.min : Math.max(1, alt + (a === "inc" ? 1 : -1));
+      if (fest) e.sets[i] = neu; else e.vor = neu;
+      markDirty(); wertZeigen(exD, i, neu);
+      return;                                          // ohne Neuaufbau
+    }
+    else if (a === "take") {
+      var ti = +t.dataset.i, wert = Number((document.getElementById("s_" + ex + "_" + ti) || {}).value);
+      if (!(wert > 0)) return;
+      e.sets[ti] = wert; e.vor = null;
+      markDirty(); startPause(ex); naechste(exD); saveDraft();
+    }
+    else if (a === "clr") {
+      var li = +t.dataset.i;
+      if (li >= exD.sets && !(e.sets[li] > 0)) e.sets.splice(li, 1); else { e.sets[li] = null; e.ende = false; }
+      e.vor = null; S.satz = null; markDirty();
     }
     else if (a === "retry") { retry(); return; }
     else if (a === "edit") {
@@ -1701,7 +1741,7 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
       var di = PLANS[pl].days.map(function (d) { return d.id; }).indexOf(s.dayId);
       if (di < 0) { flash("Tag dieser Einheit gibt es im Plan nicht mehr"); return; }
       S.planId = pl; S.dayIdx = di; S.view = "log"; clearDraft();
-      fillFromSession(s); S.openEx = null; S.openOpts = {}; S.openHist = {};
+      fillFromSession(s); S.openEx = null; S.satz = null; S.openOpts = {}; S.openHist = {};
       window.scrollTo(0, 0);
     }
     else if (a === "del") {
@@ -1782,9 +1822,10 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
       var eid = t.dataset.ex, idx = +t.dataset.i;
       var raw = t.value.replace(/[^0-9]/g, "");
       if (raw !== t.value) t.value = raw;
-      S.entries[eid].sets[idx] = raw === "" ? null : Number(raw);
+      var en = S.entries[eid], w = raw === "" ? null : Number(raw);
+      if (!(en.sets[idx] > 0)) en.vor = w; else if (w > 0) en.sets[idx] = w;
       markDirty();
-      syncCounters(eid);
+      wertZeigen(exVon(eid), idx, w, true);
     }
     else if (f === "date") {
       S.startTag = t.value || todayISO();
@@ -1798,17 +1839,10 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
     else if (f === "variant") { S.entries[t.dataset.ex].variant = t.value; markDirty(); }
   });
 
-  /* Pause startet, wenn ein Satz per Tastatur fertig eingetragen ist */
-  document.addEventListener("change", function (ev) {
-    var t = ev.target;
-    if (!t.dataset || t.dataset.fld !== "set" || !(Number(t.value) > 0)) return;
-    var war = Number(t.dataset.war) > 0;
-    t.dataset.war = t.value;
-    var exDef = day().ex.filter(function (x) { return x.id === t.dataset.ex; })[0];
-    if (exDef && !exDef.warmup && !war) startPause(t.dataset.ex);
-  });
-  document.addEventListener("focusin", function (ev) {
-    if (ev.target.dataset && ev.target.dataset.fld === "set") ev.target.dataset.war = ev.target.value;
+  /* Pause ging waehrend des Tippens zu Ende: danach zeichnen. Kurz warten, damit
+     ein Tipp auf einen Knopf, der das Feld verlaesst, noch ankommt. */
+  document.addEventListener("focusout", function () {
+    if (S.offenZeichnen) setTimeout(function () { if (S.offenZeichnen) zeichneSpaeter(); }, 300);
   });
 
   /* Beim Zurueckkehren in die App den Timer sofort nachziehen */
