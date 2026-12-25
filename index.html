@@ -15,6 +15,10 @@ html, body { margin: 0; padding: 0; background: #0A0A0A; }
 body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom);
   background: #0A0A0A; }
 
+  /* Deckt die iOS-Statuszeile ab, sonst scrollt der Inhalt unter der Uhrzeit durch */
+  body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top);
+    background: #0A0A0A; z-index: 25; }
+
   #root, #root * { box-sizing: border-box; }
   #root {
     --bg: #0A0A0A; --card: #141414; --card2: #101010; --line: rgba(255,255,255,.08); --line2: rgba(255,255,255,.14);
@@ -25,7 +29,7 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
     --grad: var(--hot);
     font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
     color: var(--text); max-width: 460px; margin: 0 auto; min-height: 100vh;
-    padding-bottom: 170px; position: relative;
+    padding-bottom: 160px; position: relative;
   }
   #root .mono { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; font-variant-numeric: tabular-nums; }
   #root button { font: inherit; cursor: pointer; border: none; background: none; color: inherit;
@@ -36,13 +40,11 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
     outline: 2px solid var(--hot); outline-offset: 2px;
   }
 
-  #root .hdr { position: sticky; top: 0; z-index: 20; padding: 18px 16px 14px;
-    background: rgba(10,10,10,.85); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4);
-    border-bottom: 1px solid var(--line); }
+  #root .hdr { padding: 12px 16px 14px; border-bottom: 1px solid var(--line); }
   #root .hdr-top { display: flex; justify-content: space-between; align-items: center; }
   #root .hdr-top h1 { margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -.02em; color: var(--text); }
   #root .hdr-top > span { font-size: 13px; color: var(--mute); }
-  #root .row { display: flex; gap: 6px; margin-top: 14px; align-items: center; }
+  #root .row { display: flex; gap: 6px; align-items: center; }
   #root .chip-d { font-size: 13px; font-weight: 600; padding: 7px 13px; border-radius: 999px;
     background: #191919; color: #B4B4B4; border: 1px solid var(--line2); }
   #root .chip-d.on { background: var(--text); color: var(--bg); border-color: var(--text); }
@@ -59,7 +61,7 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
     text-transform: uppercase; color: var(--hot); margin-top: 2px; }
   #root .day.on .dran { color: #fff; opacity: .9; }
 
-  #root main { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+  #root main { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
   #root .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden;
      }
   #root .card.warm { border-style: dashed; border-color: var(--line2); background: transparent; }
@@ -76,6 +78,27 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
   #root .count.full { background: var(--lime); color: #0A0A0A; border-color: var(--lime);
     }
 
+  #root [id^="card_"] { scroll-margin-top: calc(env(safe-area-inset-top) + 12px); }
+  #root .zeile { display: block; width: 100%; text-align: left; padding: 13px 16px; background: var(--card);
+    border: 1px solid var(--line); }
+  #root .zeile + .zeile { margin-top: -3px; }
+  #root .zeile .zt { display: block; font-size: 15px; font-weight: 700; }
+  #root .zeile .zs { display: block; font-size: 12.5px; color: var(--mute); margin-top: 3px; }
+  #root .zeile.fertig .zt { color: var(--mute); }
+  #root .zeile.fertig .zs { color: var(--lime); }
+  #root .zeile .hoch { color: var(--hot); }
+  #root .zeile .warnz { color: var(--amber); }
+  #root details > summary { list-style: none; cursor: pointer; padding: 14px 16px; display: flex;
+    justify-content: space-between; gap: 8px; font-size: 14px; font-weight: 600; }
+  #root details > summary::-webkit-details-marker { display: none; }
+  #root details > summary .mono { color: var(--mute); font-weight: 400; font-size: 12.5px; }
+  #root .sess > .mono { white-space: nowrap; }
+  #root select { width: 100%; font: inherit; font-size: 16px; padding: 11px 12px; border-radius: 12px;
+    border: 1px solid var(--line2); background: #191919; color: var(--text); }
+  #root .kurve { display: block; width: 100%; height: auto; margin-top: 12px; }
+  #root .kurve text { fill: var(--mute); font-size: 11px; }
+  #root .kinfo { font-size: 12.5px; color: var(--mute); margin: 6px 0 0; min-height: 34px; }
+  #root .kinfo b { color: var(--text); }
   #root .marks { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; align-items: center; }
   #root .goal { font-size: 11.5px; font-weight: 600; background: #191919; color: var(--mute);
     padding: 4px 9px; border-radius: 999px; }
@@ -157,7 +180,7 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
   #root .num.pain button { min-width: 36px; height: 38px; font-size: 13px; }
   #root .num.pain button.on { background: var(--amber); color: #1a1400; }
 
-  #root .simple { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; gap: 12px; }
+  #root .simple { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; gap: 12px; }
   #root .simple > span { font-size: 15px; font-weight: 700; color: var(--text); }
   #root .energie .num { flex-wrap: nowrap; gap: 5px; }
   #root .energie .num button { min-width: 40px; }
@@ -327,7 +350,8 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
         P("hollow", "Hollow Body Hold", "sec", 3, 30, 45, V.hollow)
       ]}
     ]},
-    b: { label: "4 Tage", days: [
+    // versteckt: ungenutzt (12/2026), aber alte Einheiten brauchen die Definition
+    b: { label: "4 Tage", versteckt: true, days: [
       { id: "b1", name: "Zug A", ex: [
         P("scapula", "Scapula Pull-ups + aktives Hängen", "reps", 2, 10, 15, V.none, true),
         P("lever", "Tuck Front Lever Hold", "sec", 4, 8, 15, V.lever),
@@ -470,11 +494,11 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
     return (ids.indexOf(last.dayId) + 1) % days.length;
   }
 
-  function histByEx(ausserId) {
+  function histByEx(ausserId, alles) {
     var map = {};
     if (!S.data) return map;
     var cutoff = formTag();
-    sortedSessions().filter(function (s) { return s.date <= cutoff && s.id !== ausserId; })
+    sortedSessions().filter(function (s) { return (alles || s.date <= cutoff) && s.id !== ausserId; })
       .forEach(function (s) {
         s.exercises.forEach(function (e) {
           if (!filledSets(e.sets).length) return;
@@ -487,7 +511,8 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
           var eintrag = {
             date: s.date, dayId: s.dayId, sets: e.sets, kg: e.kg, key: variantKey(e), text: beschreibung(e) || e.variant || "",
             schmerz: e.schmerz || null, ort: e.ort || "", ausf: e.ausf, geraet: e.geraet, griff: e.griff,
-            erh: e.erh, band: e.band, v2: e.v2, variant: e.variant, tiefe: e.tiefe, ss: e.ss
+            erh: e.erh, band: e.band, v2: e.v2, variant: e.variant, tiefe: e.tiefe, ss: e.ss,
+            unit: e.unit, rir: e.rir
           };
           ids.forEach(function (hid) { (map[hid] = map[hid] || []).push(eintrag); });
         });
@@ -577,7 +602,7 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
     S.startTag = null;
     var d = formTag(), dayId = day().id;
     var s = sortedSessions().filter(function (x) { return x.date === d && x.dayId === dayId; })[0];
-    S.openOpts = {}; S.openHist = {}; S.confirmSave = false;
+    S.openOpts = {}; S.openHist = {}; S.confirmSave = false; S.openEx = null;
     if (s) fillFromSession(s); else resetForm();
   }
 
@@ -798,6 +823,7 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
       S.confirmSave = true;
       flash((ohneFrische ? "Frische fehlt" + (fehlt.length ? ", " : "") : "") +
         (fehlt.length ? "Reserve fehlt: " + fehlt.join(", ") : "") + " — nochmal tippen speichert trotzdem");
+      if (!ohneFrische && !istOffen(fehltId)) { S.openEx = fehltId; render(); }
       var ziel = ohneFrische ? document.querySelector(".energie")
         : document.querySelector('[data-act="rir"][data-ex="' + fehltId + '"]');
       if (ziel) ziel.scrollIntoView({ block: "center" });
@@ -996,6 +1022,52 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
   function titel(id, name, e) {
     return id === "chinup" && e.griff === "Ober" ? "Klimmzug (statt Chin-up)" : name;
   }
+  /* Nur die aktuelle Uebung (mit Supersatz-Partner) ist aufgeklappt.
+     S.openEx: null = automatisch die naechste offene, "" = keine, sonst id. */
+  function istFertig(ex) {
+    var e = S.entries[ex.id];
+    if (e.skip) return true;
+    var voll = ex.total ? sum(e.sets) >= ex.total[0] : filledSets(e.sets).length >= ex.sets;
+    return voll && (ex.warmup || e.rir != null || e.rpeAlt != null);
+  }
+  function offeneUebung() {
+    if (S.openEx == null) {
+      var n = S.editId ? null : day().ex.filter(function (x) { return !istFertig(x); })[0];
+      S.openEx = n ? n.id : "";
+    }
+    return S.openEx;
+  }
+  function istOffen(id) {
+    var o = offeneUebung();
+    return o === id || (!!o && !!S.entries[o] && S.entries[o].ss === id);
+  }
+  /* true, wenn die Uebung (und ihr Partner) gerade fertig wurde und es weitergeht */
+  function weiter(id, warFertig) {
+    var ex = day().ex.filter(function (x) { return x.id === id; })[0];
+    if (S.editId || warFertig || !ex || !istOffen(id) || !istFertig(ex)) return false;
+    var p = partner(S.entries[id]);
+    if (p && !istFertig(p)) return false;
+    S.openEx = null;
+    S.scrollZu = offeneUebung();
+    return true;
+  }
+  function kopfzeile(ex, e, last, ready, goal) {
+    var f = filledSets(e.sets), teile = [];
+    if (f.length) {
+      teile.push((istFertig(ex) ? "✓ " : f.length + "/" + ex.sets + " · ") + setsStr(e.sets, ex.unit));
+      if (!ex.warmup) teile.push(e.v2 && e.rir != null ? reserveText(ex.unit, e.rir) : e.rpeAlt != null ? "RPE " + e.rpeAlt : "Reserve fehlt");
+    } else {
+      teile.push(ex.total ? goal.replace("Ziel ", "") : ex.sets + " × " + ex.min + "–" + ex.max + (ex.unit === "sec" ? " s" : ""));
+      if (last) teile.push("letztes Mal " + setsStr(last.sets, ex.unit));
+    }
+    var warn = e.schmerz || (last && last.schmerz > 3 && !ex.warmup);
+    return '<button class="card zeile' + (istFertig(ex) ? " fertig" : "") + '" id="card_' + ex.id + '" data-act="open" data-ex="' + ex.id +
+      '" aria-expanded="false"><span class="zt">' + esc(titel(ex.id, ex.name, e)) +
+      (ready && !f.length ? ' <span class="hoch" title="Steigerung möglich">↑</span>' : "") +
+      (warn ? ' <span class="warnz" title="Schmerz">⚠</span>' : "") +
+      '</span><span class="zs mono">' + esc(teile.join(" · ")) + '</span></button>';
+  }
+
   function exerciseCard(ex, hist) {
     var e = S.entries[ex.id];
     var m = meta(ex);
@@ -1024,17 +1096,19 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
         (ex.unit === "sec" ? "s" : ex.unit === "side" ? " pro Bein" : "") + (ex.rirZiel ? " · " + ex.rirZiel : "");
 
     if (e.skip) {
-      return '<div class="card warm"><div class="simple"><span>' + esc(ex.name) +
+      return '<div class="card warm" id="card_' + ex.id + '"><div class="simple"><span>' + esc(ex.name) +
         '<span style="display:block;font-size:12px;font-weight:400;color:#94a3b8">ausgelassen · ' + esc(e.skip) + '</span></span>' +
         '<button class="tag" data-act="skip" data-ex="' + ex.id + '" data-v="">Doch machen</button></div></div>';
     }
+
+    if (!istOffen(ex.id)) return kopfzeile(ex, e, last || lastAny, ready, goal);
 
     var countCls = isTotal ? (cur >= ex.total[0] ? "full" : cur > 0 ? "part" : "")
                            : (doneN >= ex.sets ? "full" : doneN > 0 ? "part" : "");
     var countTxt = isTotal ? cur + " s" : doneN + "/" + ex.sets;
 
-    var h = '<div class="card' + (ex.warmup ? " warm" : "") + '"><div class="pad">';
-    h += '<div class="exhead"><div style="min-width:0">';
+    var h = '<div class="card' + (ex.warmup ? " warm" : "") + '" id="card_' + ex.id + '"><div class="pad">';
+    h += '<div class="exhead" data-act="open" data-ex="' + ex.id + '"><div style="min-width:0">';
     if (ex.warmup) h += '<span class="eyebrow">Aufwärmen · locker</span>';
     h += '<h3 class="exname">' + esc(titel(ex.id, ex.name, e)) + '</h3>';
     var bes = e.v2 ? beschreibung(e) : (e.variant || "");
@@ -1296,6 +1370,68 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
       '<button class="addset" data-act="fertig">Fertig</button></div></div>';
   }
 
+  /* Fortschritt je Uebung: Schnitt je Satz, damit unterschiedliche Satzzahlen
+     (c1 und c2) vergleichbar bleiben. Voll = zuletzt genutzte Ausfuehrung. */
+  function verlaufHTML() {
+    var hist = histByEx(null, true), namen = {}, ids = [];
+    sortedSessions().forEach(function (s) {
+      s.exercises.forEach(function (e) {
+        var id = e.id === "chinup" ? "pullup" : e.id === "knieheben" ? "beinheben" : e.id;
+        if (e.warmup || !filledSets(e.sets).length || namen[id]) return;
+        namen[id] = id === "pullup" ? "Klimmzug / Chin-up" : id === "beinheben" ? "Beinheben / Knieheben" : e.name;
+        ids.push(id);
+      });
+    });
+    if (!ids.length) return "";
+    var wahl = ids.indexOf(S.vEx) >= 0 ? S.vEx : ids[0];
+    var neu = hist[wahl], key = neu[0].key, sek = neu[0].unit === "sec" ? " s" : "";
+    var pkt = neu.slice().reverse().map(function (x) {
+      var f = filledSets(x.sets);
+      return { x: x, t: Date.parse(x.date), y: sum(x.sets) / f.length, voll: x.key === key };
+    });
+    var h = '<div class="card"><div class="pad"><select data-fld="vex" aria-label="Übung">' + ids.map(function (id) {
+      return '<option value="' + id + '"' + (id === wahl ? " selected" : "") + '>' + esc(namen[id]) + '</option>';
+    }).join("") + '</select>';
+    var W = 330, H = 160, L = 26, R = 10, O = 12, U = 24;
+    var ys = pkt.map(function (q) { return q.y; });
+    var lo = Math.floor(Math.min.apply(null, ys)), hi = Math.ceil(Math.max.apply(null, ys));
+    lo = Math.max(0, lo - 1); hi = hi + 1;
+    if ((hi - lo) % 2) hi++;
+    var t0 = pkt[0].t, dt = pkt[pkt.length - 1].t - t0;
+    function X(t) { return dt ? L + 8 + (t - t0) / dt * (W - L - R - 16) : (L + W - R) / 2; }
+    function Y(v) { return O + (hi - v) / (hi - lo) * (H - O - U); }
+    h += '<p class="olabel" style="margin:14px 0 0">Schnitt je Satz' + (sek ? " (Sekunden)" : " (Wiederholungen)") + '</p>' +
+      '<svg class="kurve" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Verlauf ' + esc(namen[wahl]) + '">';
+    [lo, (lo + hi) / 2, hi].forEach(function (v) {
+      h += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="rgba(255,255,255,.08)"/>' +
+        '<text x="' + (L - 6) + '" y="' + (Y(v) + 4) + '" text-anchor="end">' + v + '</text>';
+    });
+    h += '<polyline fill="none" stroke="#D97757" stroke-width="2" stroke-linejoin="round" points="' +
+      pkt.filter(function (q) { return q.voll; }).map(function (q) { return X(q.t).toFixed(1) + "," + Y(q.y).toFixed(1); }).join(" ") + '"/>';
+    var akt = pkt[S.punkt] ? S.punkt : pkt.length - 1;
+    pkt.forEach(function (q, i) {
+      var c = 'cx="' + X(q.t).toFixed(1) + '" cy="' + Y(q.y).toFixed(1) + '"';
+      h += '<circle ' + c + ' r="' + (i === akt ? 6 : 4) + '" stroke-width="2" ' +
+        (q.voll ? 'fill="#D97757" stroke="' + (i === akt ? "#F2F2F2" : "#141414") + '"'
+                : 'fill="#141414" stroke="' + (i === akt ? "#F2F2F2" : "#8A8A8A") + '"') + '/>' +
+        '<circle ' + c + ' r="13" fill="transparent" data-act="punkt" data-i="' + i + '"/>';
+    });
+    h += '<text x="' + L + '" y="' + (H - 4) + '">' + fmt(pkt[0].x.date, true) + '</text>';
+    if (dt) h += '<text x="' + (W - R) + '" y="' + (H - 4) + '" text-anchor="end">' + fmt(pkt[pkt.length - 1].x.date, true) + '</text>';
+    h += '</svg>';
+    var a = pkt[akt];
+    h += '<p class="kinfo"><b class="mono">' + fmt(a.x.date, true) + ' · ' + setsStr(a.x.sets, a.x.unit) + '</b> · Schnitt ' +
+      (Math.round(a.y * 10) / 10).toString().replace(".", ",") + sek + (a.x.text ? '<br>' + esc(a.x.text) : "") + '</p>';
+    if (pkt.some(function (q) { return !q.voll; })) h += '<p class="ohint">● aktuelle Ausführung &nbsp; ○ andere Ausführung</p>';
+    var best = Math.max.apply(null, neu.filter(function (x) { return x.key === key; }).map(function (x) { return Math.max.apply(null, filledSets(x.sets)); }));
+    h += '<p class="meta">Bester Satz in aktueller Ausführung: <b style="color:var(--text)">' + best + sek + '</b></p><div style="margin-top:8px">';
+    neu.slice(0, 8).forEach(function (x) {
+      h += '<div class="sess"><span class="n">' + fmt(x.date, true) + (x.text ? " · " + esc(x.text) : "") + '</span><span class="mono">' +
+        setsStr(x.sets, x.unit) + (x.kg ? " +" + x.kg + " kg" : "") + (x.v2 && x.rir != null ? ' <span style="color:#94a3b8">' + esc(reserveText(x.unit, x.rir)) + '</span>' : "") + '</span></div>';
+    });
+    return h + '</div></div></div>';
+  }
+
   function render() {
     var root = document.getElementById("root");
     if (S.loading) {
@@ -1303,19 +1439,16 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
       return;
     }
 
-    var stat = S.storageOk === true
-      ? '<span class="stat ok">gesichert</span>'
-      : S.storageOk === false
-      ? '<span class="stat bad">nicht gesichert</span>'
-      : S.data && S.data.sessions.length
-      ? '<span class="stat warn">unbestätigt</span>'
-      : '';
-    var h = '<div class="hdr"><div class="hdr-top"><h1>Trainingslog ' + stat + '</h1><span class="mono">' +
-      fmt(todayISO(), true) + '</span></div><div class="row">';
+    // Status nur zeigen, wenn etwas nicht stimmt
+    var stat = S.storageOk === false ? '<span class="stat bad">nicht gesichert</span>'
+      : S.storageOk !== true && S.data && S.data.sessions.length ? '<span class="stat warn">unbestätigt</span>' : '';
+    var h = '<div class="hdr"><div class="row">';
     Object.keys(PLANS).forEach(function (id) {
+      if (PLANS[id].versteckt && S.planId !== id) return;
       h += '<button class="chip-d' + (S.planId === id ? " on" : "") + '" data-act="plan" data-p="' + id + '">' +
         PLANS[id].label + '</button>';
     });
+    h += stat;
     h += '<span style="flex:1"></span><button class="chip-d" data-act="view">' +
       (S.view === "log" ? "Verlauf" : "Zurück") + '</button></div>';
 
@@ -1364,8 +1497,8 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
       }
       day().ex.forEach(function (ex) { h += exerciseCard(ex, hist[ex.id] || []); });
 
-      h += '<div class="card"><div class="pad"><p style="font-size:14px;color:#334155;margin:0 0 10px">Sonstige Beschwerden?' +
-        '<span style="display:block;font-size:11px;color:#94a3b8">Schmerz bei einer Übung besser direkt dort eintragen</span></p><div class="tags">';
+      h += '<details class="card"' + (S.issues.length ? " open" : "") + '><summary><span>Sonstige Beschwerden</span><span class="mono">▾</span></summary>' +
+        '<div class="pad" style="padding-top:0"><p class="ohint" style="margin:0 0 10px">Schmerz bei einer Übung besser direkt dort eintragen</p><div class="tags">';
       PARTS.forEach(function (p) {
         h += '<button class="tag warn' + (S.issues.indexOf(p) >= 0 ? " on" : "") + '" data-act="issue" data-p="' +
           esc(p) + '">' + esc(p) + '</button>';
@@ -1375,7 +1508,7 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
         h += '<input type="text" style="margin-top:10px" placeholder="Wo genau, wie stark?" value="' +
           esc(S.issueNote) + '" data-fld="issueNote">';
       }
-      h += '</div></div>';
+      h += '</div></details>';
 
       h += '<textarea rows="2" placeholder="Notiz zur Einheit" data-fld="note">' + esc(S.note) + '</textarea>';
     } else if (S.view === "fertig") {
@@ -1394,14 +1527,14 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
         h += '<div class="empty"><p>Noch keine Einheit gespeichert.</p>' +
           '<button class="tag on" data-act="view">Erste Einheit loggen</button></div>';
       } else {
-        sortedSessions().forEach(function (s) {
-          h += '<div class="card"><div class="pad">' +
-            '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">' +
-            '<span style="font-size:14px;font-weight:600">' + esc(s.dayId + " " + s.dayName) + '</span>' +
-            '<span class="mono" style="font-size:12px;color:#94a3b8;white-space:nowrap">' + fmt(s.date, true) +
-            ' <button class="tag" style="padding:3px 9px;font-size:11px" data-act="edit" data-id="' + s.id + '">Bearbeiten</button>' +
-            ' <button data-act="del" data-id="' + s.id + '" style="color:#cbd5e1;padding:0 6px;font-size:16px" aria-label="löschen">×</button></span></div>' +
-            '<div style="margin-top:8px">';
+        h += '<div class="row">' + [["einheiten", "Einheiten"], ["uebungen", "Übungen"]].map(function (v) {
+          return '<button class="chip-d' + ((S.vtab || "einheiten") === v[0] ? " on" : "") + '" data-act="vtab" data-v="' + v[0] + '">' + v[1] + '</button>';
+        }).join("") + '</div>';
+        var alleS = sortedSessions(), max = S.mehr || 10;
+        if (S.vtab === "uebungen") h += verlaufHTML();
+        else alleS.slice(0, max).forEach(function (s) {
+          h += '<details class="card"><summary><span>' + esc(s.dayId + " " + s.dayName) + '</span><span class="mono">' +
+            fmt(s.date, true) + ' ▾</span></summary><div class="pad" style="padding-top:0"><div>';
           s.exercises.forEach(function (e) {
             var t = e.v2 ? beschreibung(e) : e.variant;
             var r = e.v2 ? reserveText(e.unit, e.rir) : (e.rpe ? "RPE " + e.rpe : "");
@@ -1419,8 +1552,12 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
             if (s.note) m.push(s.note);
             h += '<p class="meta">' + esc(m.join("  ·  ")) + '</p>';
           }
-          h += '</div></div>';
+          h += '<div style="display:flex;gap:8px;margin-top:12px"><button class="tag" data-act="edit" data-id="' + s.id + '">Bearbeiten</button>' +
+            '<button class="tag" data-act="del" data-id="' + s.id + '">Löschen</button></div></div></details>';
         });
+        if (S.vtab !== "uebungen" && alleS.length > max) {
+          h += '<button class="addset" style="margin-top:0" data-act="mehr">Ältere anzeigen (' + (alleS.length - max) + ')</button>';
+        }
       }
 
       var lw = S.data.weights[S.data.weights.length - 1];
@@ -1463,6 +1600,11 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
     }
 
     root.innerHTML = h;
+    if (S.scrollZu) {
+      var ziel = document.getElementById("card_" + S.scrollZu);
+      S.scrollZu = null;
+      if (ziel) ziel.scrollIntoView({ block: "start" });
+    }
   }
 
   /* ------------------------ Events ------------------------ */
@@ -1481,6 +1623,8 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
     if (!t) return;
     var a = t.dataset.act, ex = t.dataset.ex, e = ex ? S.entries[ex] : null;
     if (a !== "save") S.confirmSave = false;
+    var exD = e ? day().ex.filter(function (x) { return x.id === ex; })[0] : null;
+    var warFertig = exD ? istFertig(exD) : false;
 
     if (a === "plan") {
       if (S.view === "fertig") S.view = "log";
@@ -1492,10 +1636,16 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
       if (S.dayIdx === ni || !wechselErlaubt("day" + ni)) return;
       S.dayIdx = ni; clearDraft(); loadExistingOrBlank();
     }
-    else if (a === "view") { S.view = S.view === "log" ? "history" : "log"; }
+    else if (a === "view") { S.view = S.view === "log" ? "history" : "log"; window.scrollTo(0, 0); }
     else if (a === "energy") { var n = +t.dataset.n; S.energy = S.energy === n ? null : n; markDirty(); }
     else if (a === "issue") { var p = t.dataset.p; var k = S.issues.indexOf(p);
       if (k >= 0) S.issues.splice(k, 1); else S.issues.push(p); markDirty(); }
+    else if (a === "open") {
+      if (istOffen(ex)) S.openEx = ""; else { S.openEx = ex; S.scrollZu = ex; }
+    }
+    else if (a === "vtab") { S.vtab = t.dataset.v; }
+    else if (a === "mehr") { S.mehr = (S.mehr || 10) + 20; }
+    else if (a === "punkt") { S.punkt = +t.dataset.i; }
     else if (a === "hist") { S.openHist[ex] = !S.openHist[ex]; }
     else if (a === "opts") { S.openOpts[ex] = !S.openOpts[ex]; }
     else if (a === "ausf") { e.ausf = e.ausf === t.dataset.v ? "" : t.dataset.v; e.v2 = true; markDirty(); }
@@ -1506,14 +1656,15 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
     else if (a === "ss") { setzeSS(S.entries, ex, t.dataset.v); e.v2 = true; markDirty(); }
     else if (a === "fertig") { S.view = "log"; window.scrollTo(0, 0); }
     else if (a === "band") { e.band = !e.band; e.v2 = true; markDirty(); }
-    else if (a === "rir") { var r = +t.dataset.r; e.rir = e.rir === r ? null : r; e.v2 = true; markDirty(); }
+    else if (a === "rir") { var r = +t.dataset.r; e.rir = e.rir === r ? null : r; e.v2 = true; markDirty(); weiter(ex, warFertig); }
     else if (a === "pause") { e.pause = +t.dataset.p; markDirty(); }
     else if (a === "schmerz") { var sn = +t.dataset.n; e.schmerz = e.schmerz === sn ? null : sn;
       if (!e.schmerz) e.ort = ""; e.v2 = true; markDirty(); }
     else if (a === "ort") { e.ort = e.ort === t.dataset.v ? "" : t.dataset.v; markDirty(); }
     else if (a === "addset") { e.sets.push(null); markDirty(); }
     else if (a === "skipwahl") { S.skipWahl = S.skipWahl === ex ? null : ex; }
-    else if (a === "skip") { e.skip = t.dataset.v; e.sets = e.sets.map(function () { return null; }); S.skipWahl = null; markDirty(); }
+    else if (a === "skip") { e.skip = t.dataset.v; e.sets = e.sets.map(function () { return null; }); S.skipWahl = null; markDirty();
+      if (e.skip) weiter(ex, warFertig); else { S.openEx = ex; S.scrollZu = ex; } }
     else if (a === "timer-stop") { S.timer = null; updateTimer(); return; }
     else if (a === "timer-plus") { if (S.timer) { S.timer.end += 30000; S.timer.total += 30; } updateTimer(); return; }
     else if (a === "inc" || a === "dec" || a === "clr" || a === "take") {
@@ -1535,7 +1686,7 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
       }
       markDirty();
       var fld = document.getElementById("s_" + ex + "_" + i);
-      if (fld) {
+      if (fld && !weiter(ex, warFertig)) {
         fld.value = e.sets[i] === null ? "" : e.sets[i];
         syncCounters(ex);
         return; // ohne Neuaufbau, damit die Tastatur nicht springt
@@ -1550,7 +1701,7 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
       var di = PLANS[pl].days.map(function (d) { return d.id; }).indexOf(s.dayId);
       if (di < 0) { flash("Tag dieser Einheit gibt es im Plan nicht mehr"); return; }
       S.planId = pl; S.dayIdx = di; S.view = "log"; clearDraft();
-      fillFromSession(s); S.openOpts = {}; S.openHist = {};
+      fillFromSession(s); S.openEx = null; S.openOpts = {}; S.openHist = {};
       window.scrollTo(0, 0);
     }
     else if (a === "del") {
@@ -1619,7 +1770,8 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
   document.addEventListener("input", function (ev) {
     var t = ev.target, f = t.dataset && t.dataset.fld;
     if (!f) return;
-    if (f === "note") { S.note = t.value; markDirty(); }
+    if (f === "vex") { S.vEx = t.value; S.punkt = null; render(); }
+    else if (f === "note") { S.note = t.value; markDirty(); }
     else if (f === "issueNote") { S.issueNote = t.value; markDirty(); }
     else if (f === "bw") {
       S.bw = t.value;
@@ -1666,6 +1818,7 @@ body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inse
   });
 
   load();
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
 })();
 
